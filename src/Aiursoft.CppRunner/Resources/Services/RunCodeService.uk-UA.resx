@@ -21,6 +21,9 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>Увійдіть, щоб запустити код, який потребує GPU.</value>
   </data>
+  <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
+    <value>Джерельний код перевищує максимально дозволений розмір {0} байтів.</value>
+  </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>Робоче середовище для {0} ще не готове. Будь ласка, повторіть спробу після завершення прогрівання образу.</value>
   </data>

@@ -21,6 +21,9 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>GPU की आवश्यकता वाले कोड को चलाने के लिए साइन इन करें।</value>
   </data>
+  <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
+    <value>सोर्स कोड {0} बाइट की अधिकतम अनुमत आकार से अधिक है।</value>
+  </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>{0} के लिए रनटाइम इमेज तैयार नहीं है। कृपया इमेज वार्मअप पूरा होने के बाद पुनः प्रयास करें।</value>
   </data>
