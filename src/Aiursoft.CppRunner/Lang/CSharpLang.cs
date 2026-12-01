@@ -40,7 +40,7 @@ public class CSharpLang : ILang
 
     public string EntryFileName => "Program.cs";
     public string DockerImage => "mcr.microsoft.com/dotnet/sdk:7.0";
-    public string RunCommand => "dotnet run --project /app/Project.csproj";
+    public string RunCommand => "cp -r /app/. /tmp/app && dotnet run --project /tmp/app/Project.csproj";
 
     public Dictionary<string, string> OtherFiles => new()
     {

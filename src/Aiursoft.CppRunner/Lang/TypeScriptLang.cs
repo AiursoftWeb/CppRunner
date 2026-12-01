@@ -28,7 +28,7 @@ public class TypeScriptLang : ILang
 
     public string EntryFileName => "main.ts";
     public string DockerImage => "vminnovations/typescript-sdk:16-latest";
-    public string RunCommand => "tsc /app/main.ts && node /app/main.js";
+    public string RunCommand => "tsc --outDir /tmp /app/main.ts && node /tmp/main.js";
 
     public Dictionary<string, string> OtherFiles => new();
     public bool NeedGpu => false;

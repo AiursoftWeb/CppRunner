@@ -121,16 +121,122 @@ public class ExecutionPolicyTests : TestBase
         };
         var task = CreateRunner(queue, commands, context, gpu: gpu).RunCode("gpu", new CudaLang());
         await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
-        StringAssert.Contains(commands.RunArguments.Single(), "--gpus all");
+        var args = commands.RunArguments.Single();
+        StringAssert.Contains(args, "--gpus all");
+        StringAssert.Contains(args, "--user 65534:65534");
+        StringAssert.Contains(args, "--cap-drop=ALL");
+        Assert.DoesNotContain("--cap-add", args);
+        StringAssert.Contains(args, "--security-opt=no-new-privileges:true");
+        StringAssert.Contains(args, "--read-only");
+        StringAssert.Contains(args, "--tmpfs /tmp:rw,exec,nosuid,nodev,size=256m,mode=1777");
+        StringAssert.Contains(args, "--pids-limit=256");
+        StringAssert.Contains(args, "--cpus=4");
+        StringAssert.Contains(args, "--memory=2g --memory-swap=2g");
+        StringAssert.Contains(args, ":/app:ro");
         commands.Started[0].TrySetResult();
         Assert.AreEqual(0, (await task.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
     }
 
+    [TestMethod]
+    public async Task NonGpuExecutionUsesHardenedSandboxFlags()
+    {
+        using var queue = new ExecutionQueue();
+        using var commands = new Commands();
+        var task = CreateRunner(queue, commands).RunCode("echo hi", new BashLang());
+        await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var args = commands.RunArguments.Single();
+        StringAssert.Contains(args, "--user 65534:65534");
+        StringAssert.Contains(args, "--cap-drop=ALL");
+        Assert.DoesNotContain("--cap-add", args);
+        StringAssert.Contains(args, "--security-opt=no-new-privileges:true");
+        StringAssert.Contains(args, "--read-only");
+        StringAssert.Contains(args, "--tmpfs /tmp:rw,exec,nosuid,nodev,size=128m,mode=1777");
+        StringAssert.Contains(args, "--pids-limit=256");
+        StringAssert.Contains(args, "--ulimit nofile=1024:1024");
+        StringAssert.Contains(args, "--log-driver=none");
+        StringAssert.Contains(args, "--cpus=2");
+        StringAssert.Contains(args, "--memory=512m --memory-swap=512m");
+        StringAssert.Contains(args, "--network none");
+        StringAssert.Contains(args, ":/app:ro");
+        commands.Started[0].TrySetResult();
+        Assert.AreEqual(0, (await task.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
+    }
+
+    [TestMethod]
+    public async Task OversizedSourceCodeIsRejectedBeforeQueuingOrExecuting()
+    {
+        using var queue = new ExecutionQueue();
+        using var one = await queue.AcquireAsync(CancellationToken.None);
+        using var two = await queue.AcquireAsync(CancellationToken.None);
+        using var commands = new Commands();
+        var images = new RuntimeImageWarmupTests.ImageClient { Available = true };
+        var runner = CreateRunner(queue, commands, images: images);
+
+        var hugeCode = new string('a', RunCodeService.MaxSourceCodeLength + 1);
+        var result = await runner.RunCode(hugeCode, new BashLang()).WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.AreEqual(StatusCodes.Status413PayloadTooLarge, result.ResultCode);
+        StringAssert.Contains(result.Error, "maximum allowed size");
+        Assert.AreEqual(0, images.Inspections);
+        Assert.IsEmpty(commands.Started);
+    }
+
+    [TestMethod]
+    public async Task ExcessiveOutputAndErrorAreTruncated()
+    {
+        using var queue = new ExecutionQueue();
+        using var commands = new Commands
+        {
+            CustomOutput = new string('O', RunCodeService.MaxOutputLength + 500),
+            CustomError = new string('E', RunCodeService.MaxOutputLength + 500)
+        };
+        var task = CreateRunner(queue, commands).RunCode("echo loud", new BashLang());
+        await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        commands.Started[0].TrySetResult();
+        var result = await task.WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.AreEqual(0, result.ResultCode);
+        StringAssert.EndsWith(result.Output, "\n... [output truncated]");
+        StringAssert.EndsWith(result.Error, "\n... [output truncated]");
+        Assert.IsLessThan(RunCodeService.MaxOutputLength + 100, result.Output.Length);
+        Assert.IsLessThan(RunCodeService.MaxOutputLength + 100, result.Error.Length);
+    }
+
+    [TestMethod]
+    public async Task CustomBuildsPathConfigurationIsHonored()
+    {
+        var customPath = Path.Combine(Path.GetTempPath(), "cpprunner-custom-builds-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            using var queue = new ExecutionQueue();
+            using var commands = new Commands();
+            var config = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["CodeRunner:BuildsPath"] = customPath
+                })
+                .Build();
+            var task = CreateRunner(queue, commands, config: config).RunCode("echo custom", new BashLang());
+            await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            StringAssert.Contains(commands.RunArguments.Single(), $"-v {customPath}");
+            commands.Started[0].TrySetResult();
+            Assert.AreEqual(0, (await task.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
+        }
+        finally
+        {
+            if (Directory.Exists(customPath))
+            {
+                Directory.Delete(customPath, recursive: true);
+            }
+        }
+    }
+
     private RunCodeService CreateRunner(ExecutionQueue queue, Commands commands,
-        HttpContext? context = null, RuntimeImageWarmupTests.ImageClient? images = null, HasGpuService? gpu = null)
+        HttpContext? context = null, RuntimeImageWarmupTests.ImageClient? images = null,
+        HasGpuService? gpu = null, IConfiguration? config = null)
     {
         var services = Server!.Services;
-        return new RunCodeService(services.GetRequiredService<IConfiguration>(),
+        return new RunCodeService(config ?? services.GetRequiredService<IConfiguration>(),
             gpu ?? services.GetRequiredService<HasGpuService>(), NullLogger<RunCodeService>.Instance,
             commands, services.GetRequiredService<CanonQueue>(),
             images ?? new RuntimeImageWarmupTests.ImageClient { Available = true },
@@ -154,6 +260,8 @@ public class ExecutionPolicyTests : TestBase
         public TaskCompletionSource ThreeStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public TaskCompletionSource FourStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public bool FailFirst { get; init; }
+        public string? CustomOutput { get; init; }
+        public string? CustomError { get; init; }
         private int _active;
         public int Peak { get; private set; }
 
@@ -185,7 +293,7 @@ public class ExecutionPolicyTests : TestBase
             {
                 await release.Task;
                 if (FailFirst && count == 1) throw new InvalidOperationException("Execution failed");
-                return (0, "done", string.Empty);
+                return (0, CustomOutput ?? "done", CustomError ?? string.Empty);
             }
             finally { Interlocked.Decrement(ref _active); }
         }

@@ -32,7 +32,7 @@ public class RustLang : ILang
 
     public string DockerImage => "rust:1.81-slim";
 
-    public string RunCommand => "cd /app && rustc /app/main.rs && /app/main";
+    public string RunCommand => "rustc /app/main.rs -o /tmp/main && /tmp/main";
 
     public Dictionary<string, string> OtherFiles => new();
     public bool NeedGpu => false;

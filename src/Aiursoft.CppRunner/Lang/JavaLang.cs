@@ -26,7 +26,7 @@ public class JavaLang : ILang
 
     public string DockerImage => "eclipse-temurin:24-jdk";
 
-    public string RunCommand => "javac /app/Main.java && java -cp /app Main";
+    public string RunCommand => "javac -d /tmp /app/Main.java && java -cp /tmp Main";
 
     public Dictionary<string, string> OtherFiles => new();
     public bool NeedGpu => false;
