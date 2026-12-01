@@ -21,5 +21,8 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>Meld u aan om code uit te voeren die een GPU vereist.</value>
   </data>
+  <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
+    <value>De runtime-image voor {0} is nog niet klaar. Probeer het opnieuw nadat het opwarmen van de image is voltooid.</value>
+  </data>
 
 </root>

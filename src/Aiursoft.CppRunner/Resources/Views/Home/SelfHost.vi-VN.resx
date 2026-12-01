@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>Giá trị</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>Truy cập {0}.</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Chúng tôi rất quan tâm đến phản hồi của bạn! Bạn có thể gửi đề xuất hoặc yêu cầu tính năng mới thông qua bộ theo dõi vấn đề.</value>
   </data>

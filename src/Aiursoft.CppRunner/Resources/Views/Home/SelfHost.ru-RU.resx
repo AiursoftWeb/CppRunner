@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>Значение</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>Перейдите на {0}.</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Мы заинтересованы в ваших отзывах! Вы можете отправить предложение или запрос на новую функцию через трекер проблем.</value>
   </data>

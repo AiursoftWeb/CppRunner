@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>القيمة</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>قم بزيارة {0}.</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>نحن مهتمون بتعليقاتكم! يمكنك تقديم اقتراح أو طلب ميزة عبر نظام تتبع القضايا.</value>
   </data>

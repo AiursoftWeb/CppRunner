@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>Язык</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>Сделать частным</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>Сделать публичным</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>Мои сохраненные коды</value>
   </data>

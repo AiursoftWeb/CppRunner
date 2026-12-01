@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>Language</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>Make Private</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>Make Public</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>My Saved Codes</value>
   </data>

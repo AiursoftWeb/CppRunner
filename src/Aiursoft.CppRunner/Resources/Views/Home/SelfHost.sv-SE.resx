@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>Värde</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>Besök {0}.</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Vi är intresserade av din feedback! Du kan skicka in ett förslag eller en önskan om en ny funktion via issue-trackern.</value>
   </data>

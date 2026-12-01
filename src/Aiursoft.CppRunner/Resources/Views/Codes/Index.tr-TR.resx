@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>Dil</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>Özel Yap</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>Herkese Açık Yap</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>Kaydedilen Kodlarım</value>
   </data>

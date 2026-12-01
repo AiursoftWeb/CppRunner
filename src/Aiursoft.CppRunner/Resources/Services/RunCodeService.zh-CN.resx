@@ -21,5 +21,8 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>登录以运行需要 GPU 的代码。</value>
   </data>
+  <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
+    <value>{0} 的运行时镜像尚未就绪。请在镜像预热完成后重试。</value>
+  </data>
 
 </root>

@@ -21,5 +21,8 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>Logga in för att köra kod som kräver en GPU.</value>
   </data>
+  <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
+    <value>Körningsbilden för {0} är inte klar. Försök igen efter att bilduppvärmningen är slutförd.</value>
+  </data>
 
 </root>

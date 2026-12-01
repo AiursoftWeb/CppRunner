@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>Nilai</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>Kunjungi {0}.</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Kami tertarik dengan umpan balik Anda! Anda dapat mengirimkan saran atau permintaan fitur melalui pelacak masalah.</value>
   </data>
