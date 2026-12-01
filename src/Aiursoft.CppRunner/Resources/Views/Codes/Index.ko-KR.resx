@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>언어</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>비공개로 전환</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>공개하기</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>저장된 내 코드</value>
   </data>

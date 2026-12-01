@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>ภาษา</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>ทำให้เป็นส่วนตัว</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>ทำให้เป็นสาธารณะ</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>โค้ดที่ฉันบันทึกไว้</value>
   </data>

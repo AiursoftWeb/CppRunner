@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>Limba</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>Fă privat</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>Fă public</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>Codurile Mele Salvați</value>
   </data>

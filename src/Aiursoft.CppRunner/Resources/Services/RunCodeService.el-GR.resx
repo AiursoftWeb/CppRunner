@@ -21,5 +21,8 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>Συνδεθείτε για να εκτελέσετε κώδικα που απαιτεί GPU.</value>
   </data>
+  <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
+    <value>Το runtime image για το {0} δεν είναι έτοιμο. Παρακαλώ δοκιμάστε ξανά αφού ολοκληρωθεί η προθέρμανση του image.</value>
+  </data>
 
 </root>

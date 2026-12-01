@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>値</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>{0}にアクセスしてください。</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>フィードバックをお待ちしています！提案や機能リクエストは、イシュートラッカーからご投稿いただけます。</value>
   </data>

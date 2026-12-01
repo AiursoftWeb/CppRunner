@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>Kieli</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>Tee yksityiseksi</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>Tee julkiseksi</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>Tallennetut koodini</value>
   </data>

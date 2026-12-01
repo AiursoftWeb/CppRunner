@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>值</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>造訪 {0}。</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>我們歡迎您的反饋！您可以透過問題追蹤系統提交建議或功能請求。</value>
   </data>

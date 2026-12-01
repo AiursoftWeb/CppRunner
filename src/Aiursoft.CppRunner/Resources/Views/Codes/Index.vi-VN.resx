@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>Ngôn ngữ</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>Đặt thành riêng tư</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>Đặt công khai</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>Mã Đã Lưu Của Tôi</value>
   </data>

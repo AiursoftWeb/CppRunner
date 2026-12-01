@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>语言</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>设为私有</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>设为公开</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>我保存的代码</value>
   </data>

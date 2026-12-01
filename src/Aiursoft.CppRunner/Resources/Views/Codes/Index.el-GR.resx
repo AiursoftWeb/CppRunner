@@ -33,6 +33,12 @@
   <data name="Language" xml:space="preserve">
     <value>Γλώσσα</value>
   </data>
+  <data name="Make Private" xml:space="preserve">
+    <value>Κάνει Ιδιωτικό</value>
+  </data>
+  <data name="Make Public" xml:space="preserve">
+    <value>Κάντε Δημόσιο</value>
+  </data>
   <data name="My Saved Codes" xml:space="preserve">
     <value>Οι Αποθηκευμένοι Κώδικές μου</value>
   </data>

@@ -144,6 +144,9 @@
   <data name="Value" xml:space="preserve">
     <value>Τιμή</value>
   </data>
+  <data name="Visit {0}." xml:space="preserve">
+    <value>Αποκτήστε πρόσβαση στο {0}.</value>
+  </data>
   <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Είμαστε ενδιαφερόμενοι για τα σχόλιά σας! Μπορείτε να υποβάλετε μια πρόταση ή αίτημα για νέα λειτουργία μέσω του καταλόγου ζητημάτων (issue tracker).</value>
   </data>
