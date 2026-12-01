@@ -21,6 +21,9 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>Log ind for at køre kode, der kræver en GPU.</value>
   </data>
+  <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
+    <value>Kildekoden overstiger den tilladte maksimale størrelse på {0} byte.</value>
+  </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>Runtime-billedet for {0} er ikke klar. Prøv igen, når billedoptagelsen er fuldført.</value>
   </data>

@@ -21,6 +21,9 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>GPU gerektiren kodu çalıştırmak için oturum açın.</value>
   </data>
+  <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
+    <value>Kaynak kod, {0} bayt olan maksimum izin verilen boyutu aşıyor.</value>
+  </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>{0} için çalışma zamanı görüntüsü hazır değil. Lütfen görüntü ısınma işlemi tamamlandıktan sonra yeniden deneyin.</value>
   </data>

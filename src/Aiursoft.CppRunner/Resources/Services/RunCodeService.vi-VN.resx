@@ -21,6 +21,9 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>Đăng nhập để chạy mã yêu cầu GPU.</value>
   </data>
+  <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
+    <value>Mã nguồn vượt quá kích thước cho phép tối đa là {0} byte.</value>
+  </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>Hình ảnh thời gian chạy cho {0} chưa sẵn sàng. Vui lòng thử lại sau khi quá trình làm nóng hình ảnh hoàn tất.</value>
   </data>

@@ -21,6 +21,9 @@
       <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>請登入以執行需要 GPU 的程式碼。</value>
   </data>
+  <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
+    <value>原始碼超過允許的最大大小 {0} 位元組。</value>
+  </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>{0} 的執行階段映像尚未就緒。請在映像暖機完成後重試。</value>
   </data>
