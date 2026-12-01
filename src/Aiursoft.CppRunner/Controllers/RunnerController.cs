@@ -1,3 +1,4 @@
+using Aiursoft.CppRunner.Models;
 using Aiursoft.CppRunner.Services;
 using Aiursoft.CSTools.Tools;
 using Microsoft.AspNetCore.Mvc;
@@ -14,14 +15,43 @@ public class RunnerController(
     [Route("run")]
     [HttpPost]
     [LimitPerMin(15)]
+    [RequestSizeLimit(RunCodeService.MaxSourceCodeLength)]
     public Task<IActionResult> Run([FromQuery] string lang) =>
         langs.TryFindFirst(
             t => string.Equals(t.LangName, lang, StringComparison.CurrentCultureIgnoreCase),
             onFound: async langImplement =>
             {
-                var code = await new StreamReader(Request.Body).ReadToEndAsync(HttpContext.RequestAborted);
+                if (Request.ContentLength > RunCodeService.MaxSourceCodeLength)
+                {
+                    return StatusCode(StatusCodes.Status413PayloadTooLarge, new CodeResult
+                    {
+                        ResultCode = StatusCodes.Status413PayloadTooLarge,
+                        Error = $"Source code exceeds the maximum allowed size of {RunCodeService.MaxSourceCodeLength} bytes."
+                    });
+                }
+
+                string code;
+                try
+                {
+                    code = await new StreamReader(Request.Body).ReadToEndAsync(HttpContext.RequestAborted);
+                }
+                catch (BadHttpRequestException ex) when (ex.StatusCode == StatusCodes.Status413PayloadTooLarge)
+                {
+                    return StatusCode(StatusCodes.Status413PayloadTooLarge, new CodeResult
+                    {
+                        ResultCode = StatusCodes.Status413PayloadTooLarge,
+                        Error = $"Source code exceeds the maximum allowed size of {RunCodeService.MaxSourceCodeLength} bytes."
+                    });
+                }
+
                 var result = await runCodeService.RunCode(code, langImplement, HttpContext.RequestAborted);
-                return result.ResultCode == StatusCodes.Status401Unauthorized ? Unauthorized(result) : Ok(result);
+                IActionResult response = result.ResultCode switch
+                {
+                    StatusCodes.Status401Unauthorized => Unauthorized(result),
+                    StatusCodes.Status413PayloadTooLarge => StatusCode(StatusCodes.Status413PayloadTooLarge, result),
+                    _ => Ok(result)
+                };
+                return response;
             },
             onNotFound: () => Task.FromResult(NotFound() as IActionResult));
 }

@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Aiursoft.CppRunner.Services;
 
 namespace Aiursoft.CppRunner.Tests.IntegrationTests;
 
@@ -17,6 +18,33 @@ public class ExecutionHttpTests : TestBase
         Assert.IsNotNull(result);
         Assert.AreEqual(401, result.ResultCode);
         StringAssert.Contains(result.Error, "Sign in");
+    }
+
+    [TestMethod]
+    public async Task OversizedHttpCodeRequestReturnsPayloadTooLarge()
+    {
+        var oversized = new string('x', RunCodeService.MaxSourceCodeLength + 1);
+        using var response = await Http.PostAsync("/runner/run?lang=python", new StringContent(oversized));
+        Assert.AreEqual(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task OversizedMcpCodeCallReturnsErrorWithoutExecution()
+    {
+        var oversized = new string('x', RunCodeService.MaxSourceCodeLength + 1);
+        using var response = await Mcp(new
+        {
+            jsonrpc = "2.0", id = 2, method = "tools/call",
+            @params = new { name = "run_python", arguments = new { code = oversized } }
+        });
+        response.EnsureSuccessStatusCode();
+        var text = await response.Content.ReadAsStringAsync();
+        var json = text.StartsWith("data:", StringComparison.Ordinal) || text.StartsWith("event:", StringComparison.Ordinal)
+            ? text.Split('\n').First(line => line.StartsWith("data: ", StringComparison.Ordinal))[6..]
+            : text;
+        using var document = JsonDocument.Parse(json);
+        Assert.IsTrue(document.RootElement.GetProperty("result").GetProperty("isError").GetBoolean());
+        StringAssert.Contains(text, "maximum allowed size");
     }
 
     [TestMethod]
