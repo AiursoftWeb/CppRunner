@@ -111,23 +111,29 @@ public class RunnerControllerTests : TestBase
     public async Task MissingRuntimeReturnsClearTemporaryFailureWithoutExecutingCode()
     {
         var images = new RuntimeImageWarmupTests.ImageClient();
+        var warmupScheduler = new RuntimeImageWarmupTests.WarmupScheduler();
         var services = Server!.Services;
+        var configuration = services.GetRequiredService<IConfiguration>();
         var runner = new Services.RunCodeService(
-            services.GetRequiredService<IConfiguration>(),
+            configuration,
             services.GetRequiredService<Services.HasGpuService>(),
             services.GetRequiredService<ILogger<Services.RunCodeService>>(),
             services.GetRequiredService<Aiursoft.CSTools.Services.CommandService>(),
-            services.GetRequiredService<CanonQueue>(), images,
+            services.GetRequiredService<CanonQueue>(), images, warmupScheduler,
             services.GetRequiredService<IHostApplicationLifetime>(),
             services.GetRequiredService<Microsoft.Extensions.Localization.IStringLocalizer<Services.RunCodeService>>(),
             services.GetRequiredService<Services.ExecutionQueue>(),
             services.GetRequiredService<IHttpContextAccessor>());
-        var result = await runner.RunCode("This code must not execute.", new Lang.CLang());
+        var lang = new Lang.CLang();
+        var result = await runner.RunCode("This code must not execute.", lang);
         Assert.AreEqual(75, result.ResultCode);
         StringAssert.Contains(result.Error, "not ready");
         Assert.AreEqual(result.Error, result.Output);
         Assert.AreEqual(1, images.Inspections);
         Assert.IsEmpty(images.Pulled);
+        CollectionAssert.AreEqual(
+            new[] { lang.GetDockerImagePullEndpoint(configuration["DockerImageSettings:Prefix"]) },
+            warmupScheduler.Reasons.ToArray());
     }
 
     [TestMethod]

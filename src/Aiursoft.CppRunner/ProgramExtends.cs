@@ -113,23 +113,39 @@ public static class ProgramExtends
 
     public static string GetDockerImagePullEndpoint(this ILang lang, string? prefixFromConfig)
     {
-        if (lang.DockerImage.Contains('/'))
+        var image = lang.DockerImage.Trim();
+        if (HasExplicitRegistry(image))
         {
-            return lang.DockerImage;
+            return image;
         }
 
-        var trimmedPrefix = string.Empty;
-        if (!string.IsNullOrWhiteSpace(prefixFromConfig))
+        var normalizedPrefix = prefixFromConfig?.Trim().TrimEnd('/');
+        if (string.IsNullOrEmpty(normalizedPrefix))
         {
-            trimmedPrefix = prefixFromConfig.TrimEnd('/') + '/';
+            return image;
         }
 
-        if (lang.DockerImage.StartsWith(trimmedPrefix))
+        var trimmedPrefix = normalizedPrefix + '/';
+        if (image.StartsWith(trimmedPrefix, StringComparison.Ordinal))
         {
-            return lang.DockerImage;
+            return image;
         }
 
-        return trimmedPrefix + lang.DockerImage;
+        return trimmedPrefix + image;
+    }
+
+    public static bool HasExplicitRegistry(string image)
+    {
+        var slashIndex = image.IndexOf('/');
+        if (slashIndex <= 0)
+        {
+            return false;
+        }
+
+        var firstSegment = image[..slashIndex];
+        return firstSegment.Contains('.')
+               || firstSegment.Contains(':')
+               || firstSegment.Equals("localhost", StringComparison.OrdinalIgnoreCase);
     }
 
     public static async Task PullContainersAsync(this IHost host)

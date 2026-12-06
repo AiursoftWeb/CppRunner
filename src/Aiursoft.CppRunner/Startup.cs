@@ -84,7 +84,13 @@ public class Startup : IWebStartup
 
         // Code Runner services
         services.AddSingleton<Services.IDockerImageClient, Services.DockerImageClient>();
-        services.RegisterBackgroundJob<Services.BackgroundJobs.RuntimeImageWarmupJob>();
+        var runtimeImageWarmupJob = services.RegisterBackgroundJob<Services.BackgroundJobs.RuntimeImageWarmupJob>();
+        services.RegisterScheduledTask(
+            registration: runtimeImageWarmupJob,
+            period: TimeSpan.FromHours(1),
+            startDelay: TimeSpan.FromMinutes(30),
+            skipIfStacked: true);
+        services.AddSingleton<Services.IRuntimeImageWarmupScheduler, Services.RuntimeImageWarmupScheduler>();
         services.AddScoped<CommandService>();
         services.AddScoped<Services.DockerRegistryLoginService>();
         services.AddSingleton<Services.ExecutionQueue>();

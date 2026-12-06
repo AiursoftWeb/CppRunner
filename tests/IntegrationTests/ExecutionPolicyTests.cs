@@ -240,6 +240,7 @@ public class ExecutionPolicyTests : TestBase
             gpu ?? services.GetRequiredService<HasGpuService>(), NullLogger<RunCodeService>.Instance,
             commands, services.GetRequiredService<CanonQueue>(),
             images ?? new RuntimeImageWarmupTests.ImageClient { Available = true },
+            new RuntimeImageWarmupTests.WarmupScheduler(),
             services.GetRequiredService<IHostApplicationLifetime>(),
             services.GetRequiredService<IStringLocalizer<RunCodeService>>(), queue,
             new ContextAccessor(context ?? new DefaultHttpContext()));
