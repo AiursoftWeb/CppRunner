@@ -1,3 +1,4 @@
+using Aiursoft.CppRunner.Authorization;
 using Aiursoft.CppRunner.Entities;
 using Aiursoft.CppRunner.Models.HomeViewModels;
 using Aiursoft.CppRunner.Services;
@@ -26,8 +27,9 @@ public class HomeController(
         LinkOrder = 0)]
     public async Task<IActionResult> Index(int? codeId = null)
     {
-        var hasGpu = await hasGpuService.HasNvidiaGpuForDockerWithCache();
-        var availableLangs = (hasGpu ? langs : langs.Where(l => !l.NeedGpu)).ToList();
+        var canRunGpu = User.HasClaim(AppPermissions.Type, AppPermissionNames.CanRunGpuCode)
+                        && await hasGpuService.HasNvidiaGpuForDockerWithCache();
+        var availableLangs = (canRunGpu ? langs : langs.Where(l => !l.NeedGpu)).ToList();
 
         var vm = new IndexViewModel
         {

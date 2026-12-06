@@ -1,3 +1,4 @@
+using Aiursoft.CppRunner.Authorization;
 using Aiursoft.CppRunner.Services;
 using Aiursoft.CSTools.Tools;
 using Microsoft.AspNetCore.Mvc;
@@ -12,8 +13,9 @@ public class LangsController(
     [Route("")]
     public async Task<IActionResult> GetSupportedLangs()
     {
-        var hasGpu = await hasGpuService.HasNvidiaGpuForDockerWithCache();
-        var availableLangs = hasGpu
+        var canRunGpu = User.HasClaim(AppPermissions.Type, AppPermissionNames.CanRunGpuCode)
+                        && await hasGpuService.HasNvidiaGpuForDockerWithCache();
+        var availableLangs = canRunGpu
             ? langs
             : langs.Where(l => !l.NeedGpu);
         return Ok(availableLangs.Select(l => new
@@ -27,8 +29,9 @@ public class LangsController(
     [Route("{lang}/default")]
     public async Task<IActionResult> GetLangDefaultCode(string lang)
     {
-        var hasGpu = await hasGpuService.HasNvidiaGpuForDockerWithCache();
-        var availableLangs = hasGpu
+        var canRunGpu = User.HasClaim(AppPermissions.Type, AppPermissionNames.CanRunGpuCode)
+                        && await hasGpuService.HasNvidiaGpuForDockerWithCache();
+        var availableLangs = canRunGpu
             ? langs
             : langs.Where(l => !l.NeedGpu);
 

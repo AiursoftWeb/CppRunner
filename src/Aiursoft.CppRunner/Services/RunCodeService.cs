@@ -1,4 +1,7 @@
+using System.Security.Claims;
+using System.Text.RegularExpressions;
 using Aiursoft.Canon;
+using Aiursoft.CppRunner.Authorization;
 using Aiursoft.CSTools.Services;
 using Aiursoft.CppRunner.Models;
 using Microsoft.Extensions.Localization;
@@ -20,6 +23,12 @@ public class RunCodeService(
 {
     public const int MaxSourceCodeLength = 256 * 1024;
     public const int MaxOutputLength = 64 * 1024;
+    public const string DefaultGpuDevice = "0";
+    public static readonly TimeSpan DefaultCpuTimeout = TimeSpan.FromSeconds(30);
+    public static readonly TimeSpan DefaultGpuTimeout = TimeSpan.FromSeconds(15);
+
+    private static readonly Regex ValidGpuDeviceRegex =
+        new(@"^(\d+|GPU-[0-9A-Fa-f-]+)$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     private readonly string _tempFolder =
         string.IsNullOrWhiteSpace(configuration["CodeRunner:BuildsPath"])
@@ -27,16 +36,31 @@ public class RunCodeService(
             : configuration["CodeRunner:BuildsPath"]!;
 
     private readonly string? _prefix = configuration["DockerImageSettings:Prefix"];
+    private readonly string _gpuDevice = ResolveGpuDevice(configuration);
+    private readonly TimeSpan _gpuTimeout = ResolveGpuTimeout(configuration);
 
     public async Task<CodeResult> RunCode(string code, ILang lang, CancellationToken cancellationToken = default)
     {
-        if (lang.NeedGpu && httpContextAccessor.HttpContext?.User.Identity?.IsAuthenticated != true)
+        if (lang.NeedGpu)
         {
-            return new CodeResult
+            var user = httpContextAccessor.HttpContext?.User;
+            if (user?.Identity?.IsAuthenticated != true)
             {
-                ResultCode = StatusCodes.Status401Unauthorized,
-                Error = localizer["Sign in to run code that requires a GPU."].Value
-            };
+                return new CodeResult
+                {
+                    ResultCode = StatusCodes.Status401Unauthorized,
+                    Error = localizer["Sign in to run code that requires a GPU."].Value
+                };
+            }
+
+            if (!user.HasClaim(AppPermissions.Type, AppPermissionNames.CanRunGpuCode))
+            {
+                return new CodeResult
+                {
+                    ResultCode = StatusCodes.Status403Forbidden,
+                    Error = localizer["You do not have permission to run code that requires a GPU."].Value
+                };
+            }
         }
 
         if (code.Length > MaxSourceCodeLength)
@@ -48,10 +72,26 @@ public class RunCodeService(
             };
         }
 
+        if (lang.NeedGpu)
+        {
+            var user = httpContextAccessor.HttpContext?.User;
+            var userKey = user?.FindFirstValue(ClaimTypes.NameIdentifier)
+                          ?? user?.Identity?.Name
+                          ?? "authenticated";
+            if (!executionQueue.TryConsumeGpuRateLimit(userKey))
+            {
+                return new CodeResult
+                {
+                    ResultCode = StatusCodes.Status429TooManyRequests,
+                    Error = localizer["GPU execution rate limit exceeded. Maximum {0} runs per minute.", executionQueue.GpuMaxRunsPerMinute].Value
+                };
+            }
+        }
+
         using var linkedCancellation = CancellationTokenSource.CreateLinkedTokenSource(
             cancellationToken, httpContextAccessor.HttpContext?.RequestAborted ?? CancellationToken.None,
             lifetime.ApplicationStopping);
-        using var lease = await executionQueue.AcquireAsync(linkedCancellation.Token);
+        using var lease = await executionQueue.AcquireAsync(lang.NeedGpu, linkedCancellation.Token);
         linkedCancellation.Token.ThrowIfCancellationRequested();
         if (!lease.IsAcquired)
         {
@@ -116,15 +156,15 @@ public class RunCodeService(
                 "-e DOTNET_CLI_TELEMETRY_OPTOUT=1 " +
                 "-e DOTNET_NOLOGO=1";
             var resourceOptions = lang.NeedGpu
-                ? $"--gpus all --cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}"
-                : $"--cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}";
+                ? $"--gpus device={_gpuDevice},capabilities=compute -e NVIDIA_VISIBLE_DEVICES={_gpuDevice} -e NVIDIA_DRIVER_CAPABILITIES=compute --cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}"
+                : $"-e NVIDIA_VISIBLE_DEVICES=none --cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}";
             var command =
                 $"run --pull=never --rm --name {buildId} {securityOptions} {resourceOptions} --network none -v {folder}:/app:ro {image} sh -c \"{lang.RunCommand}\"";
             var (resultCode, output, error) = await commandService.RunCommandAsync(
                 bin: "docker",
                 arg: command,
                 path: _tempFolder,
-                timeout: TimeSpan.FromSeconds(30),
+                timeout: lang.NeedGpu ? _gpuTimeout : DefaultCpuTimeout,
                 killTimeoutProcess: true);
             logger.LogInformation("{Build} Code: {Code}", buildId, resultCode);
 
@@ -169,6 +209,34 @@ public class RunCodeService(
                 return Task.CompletedTask;
             });
         }
+    }
+
+    private static string ResolveGpuDevice(IConfiguration configuration)
+    {
+        var configured = configuration["CodeRunner:GpuDevice"]?.Trim();
+        if (string.IsNullOrEmpty(configured))
+        {
+            return DefaultGpuDevice;
+        }
+
+        if (!ValidGpuDeviceRegex.IsMatch(configured))
+        {
+            throw new InvalidOperationException(
+                $"Invalid CodeRunner:GpuDevice value '{configured}'. Must be a single GPU index (e.g. '0') or GPU UUID (e.g. 'GPU-...').");
+        }
+
+        return configured;
+    }
+
+    private static TimeSpan ResolveGpuTimeout(IConfiguration configuration)
+    {
+        var raw = configuration["CodeRunner:GpuTimeoutSeconds"];
+        if (int.TryParse(raw, out var seconds) && seconds > 0)
+        {
+            return TimeSpan.FromSeconds(Math.Clamp(seconds, 1, 60));
+        }
+
+        return DefaultGpuTimeout;
     }
 
     private static string TruncateOutput(string value)

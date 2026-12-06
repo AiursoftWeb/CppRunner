@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Security.Claims;
 using Aiursoft.Canon;
+using Aiursoft.CppRunner.Authorization;
 using Aiursoft.CppRunner.Lang;
 using Aiursoft.CppRunner.Services;
 using Aiursoft.CSTools.Services;
@@ -16,7 +17,7 @@ public class ExecutionPolicyTests : TestBase
     [TestMethod]
     public async Task SeparateRequestsShareTwoSlotsAndQueueInOrder()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
         using var commands = new Commands();
         var firstRunner = CreateRunner(queue, commands);
         var otherRunner = CreateRunner(queue, commands);
@@ -45,7 +46,7 @@ public class ExecutionPolicyTests : TestBase
     [TestMethod]
     public async Task DisconnectedQueuedRequestNeverStartsAndDoesNotBlockNextRequest()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
         using var commands = new Commands();
         var context = new DefaultHttpContext();
         using var disconnected = new CancellationTokenSource();
@@ -71,7 +72,7 @@ public class ExecutionPolicyTests : TestBase
     [TestMethod]
     public async Task FailedExecutionReleasesItsSlot()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
         using var commands = new Commands { FailFirst = true };
         var runner = CreateRunner(queue, commands);
         var first = runner.RunCode("one", new BashLang());
@@ -91,7 +92,7 @@ public class ExecutionPolicyTests : TestBase
     [TestMethod]
     public async Task AnonymousGpuIsRejectedBeforeQueuingOrInspectingImages()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
         using var one = await queue.AcquireAsync(CancellationToken.None);
         using var two = await queue.AcquireAsync(CancellationToken.None);
         using var commands = new Commands();
@@ -100,7 +101,7 @@ public class ExecutionPolicyTests : TestBase
         foreach (ILang lang in new ILang[] { new CudaLang(), new PythonWithPytorch() })
         {
             var result = await runner.RunCode("not executed", lang).WaitAsync(TimeSpan.FromSeconds(10));
-            Assert.AreEqual(401, result.ResultCode);
+            Assert.AreEqual(StatusCodes.Status401Unauthorized, result.ResultCode);
             StringAssert.Contains(result.Error, "Sign in");
         }
         Assert.AreEqual(0, images.Inspections);
@@ -108,21 +109,45 @@ public class ExecutionPolicyTests : TestBase
     }
 
     [TestMethod]
-    public async Task SignedInConsumerCanRunGpuCode()
+    public async Task SignedInUserWithoutGpuPermissionIsRejectedBeforeQueuingOrInspectingImages()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
+        using var one = await queue.AcquireAsync(CancellationToken.None);
+        using var two = await queue.AcquireAsync(CancellationToken.None);
+        using var commands = new Commands();
+        var images = new RuntimeImageWarmupTests.ImageClient { Available = true };
+        var context = new DefaultHttpContext
+        {
+            User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "regular-user")], "test"))
+        };
+        var runner = CreateRunner(queue, commands, context, images: images);
+        foreach (ILang lang in new ILang[] { new CudaLang(), new PythonWithPytorch() })
+        {
+            var result = await runner.RunCode("not executed", lang).WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.AreEqual(StatusCodes.Status403Forbidden, result.ResultCode);
+            StringAssert.Contains(result.Error, "permission");
+        }
+        Assert.AreEqual(0, images.Inspections);
+        Assert.IsEmpty(commands.Started);
+    }
+
+    [TestMethod]
+    public async Task AuthorizedGpuUserCanRunGpuCodeWithHardenedSingleDeviceComputeOnlyFlags()
+    {
+        using var queue = CreateQueue();
         using var commands = new Commands();
         using var cache = new MemoryCache(new MemoryCacheOptions());
         var gpu = new HasGpuService(commands,
             new CacheService(cache, NullLogger<CacheService>.Instance), NullLogger<HasGpuService>.Instance);
-        var context = new DefaultHttpContext
-        {
-            User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "consumer")], "test"))
-        };
+        var context = CreateGpuAuthorizedContext("gpu-admin");
         var task = CreateRunner(queue, commands, context, gpu: gpu).RunCode("gpu", new CudaLang());
         await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
         var args = commands.RunArguments.Single();
-        StringAssert.Contains(args, "--gpus all");
+        StringAssert.Contains(args, "--gpus device=0,capabilities=compute");
+        StringAssert.Contains(args, "-e NVIDIA_VISIBLE_DEVICES=0");
+        StringAssert.Contains(args, "-e NVIDIA_DRIVER_CAPABILITIES=compute");
+        Assert.DoesNotContain("--gpus all", args);
+        Assert.DoesNotContain("utility", args);
         StringAssert.Contains(args, "--user 65534:65534");
         StringAssert.Contains(args, "--cap-drop=ALL");
         Assert.DoesNotContain("--cap-add", args);
@@ -133,18 +158,142 @@ public class ExecutionPolicyTests : TestBase
         StringAssert.Contains(args, "--cpus=4");
         StringAssert.Contains(args, "--memory=2g --memory-swap=2g");
         StringAssert.Contains(args, ":/app:ro");
+        Assert.AreEqual(RunCodeService.DefaultGpuTimeout, commands.RunTimeouts.Single());
         commands.Started[0].TrySetResult();
         Assert.AreEqual(0, (await task.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
     }
 
     [TestMethod]
+    [DataRow("1", "10")]
+    [DataRow("GPU-01234567-89ab-cdef-0123-456789abcdef", "20")]
+    public async Task CustomGpuDeviceAndTimeoutConfigurationAreHonored(string gpuDevice, string timeoutSeconds)
+    {
+        using var queue = CreateQueue();
+        using var commands = new Commands();
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+        var gpu = new HasGpuService(commands,
+            new CacheService(cache, NullLogger<CacheService>.Instance), NullLogger<HasGpuService>.Instance);
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["CodeRunner:GpuDevice"] = gpuDevice,
+                ["CodeRunner:GpuTimeoutSeconds"] = timeoutSeconds
+            })
+            .Build();
+        var context = CreateGpuAuthorizedContext("gpu-admin");
+        var task = CreateRunner(queue, commands, context, gpu: gpu, config: config).RunCode("gpu", new CudaLang());
+        await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var args = commands.RunArguments.Single();
+        StringAssert.Contains(args, $"--gpus device={gpuDevice},capabilities=compute");
+        StringAssert.Contains(args, $"-e NVIDIA_VISIBLE_DEVICES={gpuDevice}");
+        Assert.AreEqual(TimeSpan.FromSeconds(int.Parse(timeoutSeconds)), commands.RunTimeouts.Single());
+        commands.Started[0].TrySetResult();
+        Assert.AreEqual(0, (await task.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
+    }
+
+    [TestMethod]
+    [DataRow("all")]
+    [DataRow("0,1")]
+    [DataRow("0 --privileged")]
+    [DataRow("0;id")]
+    public void InvalidGpuDeviceConfigurationIsRejected(string invalidDevice)
+    {
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["CodeRunner:GpuDevice"] = invalidDevice
+            })
+            .Build();
+        Assert.ThrowsExactly<InvalidOperationException>(() =>
+        {
+            using var queue = CreateQueue();
+            using var commands = new Commands();
+            _ = CreateRunner(queue, commands, config: config);
+        });
+    }
+
+    [TestMethod]
+    public async Task GpuExecutionsAreSerializedWithoutStarvingCpuSlot()
+    {
+        using var queue = CreateQueue();
+        using var commands = new Commands();
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+        var gpu = new HasGpuService(commands,
+            new CacheService(cache, NullLogger<CacheService>.Instance), NullLogger<HasGpuService>.Instance);
+        var gpuRunner = CreateRunner(queue, commands, CreateGpuAuthorizedContext("gpu-admin"), gpu: gpu);
+        var cpuRunner = CreateRunner(queue, commands);
+
+        var gpuOne = gpuRunner.RunCode("gpu-1", new CudaLang());
+        await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+        // Second GPU run must queue on the single GPU slot without consuming the second global slot.
+        var gpuTwo = gpuRunner.RunCode("gpu-2", new CudaLang());
+
+        // CPU run should still acquire the second global slot immediately while GPU #1 runs and GPU #2 waits.
+        var cpuOne = cpuRunner.RunCode("cpu-1", new BashLang());
+        await commands.TwoStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        CollectionAssert.AreEqual(new[] { "gpu-1", "cpu-1" }, commands.Code.ToArray());
+        Assert.IsFalse(gpuTwo.IsCompleted);
+
+        // Release CPU run: GPU #2 must still wait for GPU #1.
+        commands.Started[1].TrySetResult();
+        await cpuOne.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.AreEqual(2, commands.Started.Count);
+
+        // Release GPU #1: GPU #2 can now start.
+        commands.Started[0].TrySetResult();
+        await gpuOne.WaitAsync(TimeSpan.FromSeconds(10));
+        await commands.ThreeStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        CollectionAssert.AreEqual(new[] { "gpu-1", "cpu-1", "gpu-2" }, commands.Code.ToArray());
+        commands.Started[2].TrySetResult();
+        Assert.AreEqual(0, (await gpuTwo.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
+    }
+
+    [TestMethod]
+    public async Task GpuExecutionRateLimitRejectsExcessRunsAndResetsAfterWindow()
+    {
+        var fakeTime = new FakeTimeProvider(new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero));
+        using var queue = new ExecutionQueue(gpuMaxRunsPerMinute: 2, timeProvider: fakeTime);
+        using var commands = new Commands();
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+        var gpu = new HasGpuService(commands,
+            new CacheService(cache, NullLogger<CacheService>.Instance), NullLogger<HasGpuService>.Instance);
+        var images = new RuntimeImageWarmupTests.ImageClient { Available = true };
+        var runner = CreateRunner(queue, commands, CreateGpuAuthorizedContext("gpu-admin"), images: images, gpu: gpu);
+
+        var run1 = runner.RunCode("run-1", new CudaLang());
+        await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        commands.Started[0].TrySetResult();
+        Assert.AreEqual(0, (await run1.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
+
+        var run2 = runner.RunCode("run-2", new CudaLang());
+        await commands.TwoStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        commands.Started[1].TrySetResult();
+        Assert.AreEqual(0, (await run2.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
+
+        var limited = await runner.RunCode("run-3", new CudaLang()).WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.AreEqual(StatusCodes.Status429TooManyRequests, limited.ResultCode);
+        StringAssert.Contains(limited.Error, "rate limit");
+        Assert.AreEqual(2, commands.Started.Count);
+        Assert.AreEqual(2, images.Inspections);
+
+        fakeTime.Advance(TimeSpan.FromSeconds(61));
+        var run4 = runner.RunCode("run-4", new CudaLang());
+        await commands.ThreeStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        commands.Started[2].TrySetResult();
+        Assert.AreEqual(0, (await run4.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
+    }
+
+    [TestMethod]
     public async Task NonGpuExecutionUsesHardenedSandboxFlags()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
         using var commands = new Commands();
         var task = CreateRunner(queue, commands).RunCode("echo hi", new BashLang());
         await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
         var args = commands.RunArguments.Single();
+        StringAssert.Contains(args, "-e NVIDIA_VISIBLE_DEVICES=none");
+        Assert.DoesNotContain("--gpus", args);
         StringAssert.Contains(args, "--user 65534:65534");
         StringAssert.Contains(args, "--cap-drop=ALL");
         Assert.DoesNotContain("--cap-add", args);
@@ -158,6 +307,7 @@ public class ExecutionPolicyTests : TestBase
         StringAssert.Contains(args, "--memory=512m --memory-swap=512m");
         StringAssert.Contains(args, "--network none");
         StringAssert.Contains(args, ":/app:ro");
+        Assert.AreEqual(RunCodeService.DefaultCpuTimeout, commands.RunTimeouts.Single());
         commands.Started[0].TrySetResult();
         Assert.AreEqual(0, (await task.WaitAsync(TimeSpan.FromSeconds(10))).ResultCode);
     }
@@ -165,7 +315,7 @@ public class ExecutionPolicyTests : TestBase
     [TestMethod]
     public async Task OversizedSourceCodeIsRejectedBeforeQueuingOrExecuting()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
         using var one = await queue.AcquireAsync(CancellationToken.None);
         using var two = await queue.AcquireAsync(CancellationToken.None);
         using var commands = new Commands();
@@ -184,7 +334,7 @@ public class ExecutionPolicyTests : TestBase
     [TestMethod]
     public async Task ExcessiveOutputAndErrorAreTruncated()
     {
-        using var queue = new ExecutionQueue();
+        using var queue = CreateQueue();
         using var commands = new Commands
         {
             CustomOutput = new string('O', RunCodeService.MaxOutputLength + 500),
@@ -208,7 +358,7 @@ public class ExecutionPolicyTests : TestBase
         var customPath = Path.Combine(Path.GetTempPath(), "cpprunner-custom-builds-" + Guid.NewGuid().ToString("N"));
         try
         {
-            using var queue = new ExecutionQueue();
+            using var queue = CreateQueue();
             using var commands = new Commands();
             var config = new ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
@@ -231,6 +381,17 @@ public class ExecutionPolicyTests : TestBase
         }
     }
 
+    private static ExecutionQueue CreateQueue() => new(ExecutionQueue.DefaultGpuMaxRunsPerMinute);
+
+    private static DefaultHttpContext CreateGpuAuthorizedContext(string userId) => new()
+    {
+        User = new ClaimsPrincipal(new ClaimsIdentity(
+        [
+            new Claim(ClaimTypes.NameIdentifier, userId),
+            new Claim(AppPermissions.Type, AppPermissionNames.CanRunGpuCode)
+        ], "test"))
+    };
+
     private RunCodeService CreateRunner(ExecutionQueue queue, Commands commands,
         HttpContext? context = null, RuntimeImageWarmupTests.ImageClient? images = null,
         HasGpuService? gpu = null, IConfiguration? config = null)
@@ -246,6 +407,15 @@ public class ExecutionPolicyTests : TestBase
             new ContextAccessor(context ?? new DefaultHttpContext()));
     }
 
+    private sealed class FakeTimeProvider(DateTimeOffset start) : TimeProvider
+    {
+        private DateTimeOffset _utcNow = start;
+
+        public override DateTimeOffset GetUtcNow() => _utcNow;
+
+        public void Advance(TimeSpan delta) => _utcNow = _utcNow.Add(delta);
+    }
+
     private sealed class ContextAccessor(HttpContext context) : IHttpContextAccessor
     {
         public HttpContext? HttpContext { get; set; } = context;
@@ -256,6 +426,7 @@ public class ExecutionPolicyTests : TestBase
         public List<TaskCompletionSource> Started { get; } = [];
         public ConcurrentQueue<string> Code { get; } = new();
         public List<string> RunArguments { get; } = [];
+        public List<TimeSpan?> RunTimeouts { get; } = [];
         public TaskCompletionSource OneStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public TaskCompletionSource TwoStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public TaskCompletionSource ThreeStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -284,6 +455,7 @@ public class ExecutionPolicyTests : TestBase
                 Peak = Math.Max(Peak, active);
                 Started.Add(release);
                 RunArguments.Add(arg);
+                RunTimeouts.Add(timeout);
                 count = Started.Count;
             }
             if (count == 1) OneStarted.TrySetResult();

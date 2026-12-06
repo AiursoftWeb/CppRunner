@@ -48,7 +48,9 @@ public class RunnerController(
                 IActionResult response = result.ResultCode switch
                 {
                     StatusCodes.Status401Unauthorized => Unauthorized(result),
+                    StatusCodes.Status403Forbidden => StatusCode(StatusCodes.Status403Forbidden, result),
                     StatusCodes.Status413PayloadTooLarge => StatusCode(StatusCodes.Status413PayloadTooLarge, result),
+                    StatusCodes.Status429TooManyRequests => StatusCode(StatusCodes.Status429TooManyRequests, result),
                     _ => Ok(result)
                 };
                 return response;
