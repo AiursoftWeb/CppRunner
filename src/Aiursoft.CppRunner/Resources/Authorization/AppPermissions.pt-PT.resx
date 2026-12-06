@@ -33,6 +33,9 @@
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Permite a modificação de detalhes do utilizador, como email e funções, e também pode redefinir palavras-passe de utilizadores.</value>
   </data>
+  <data name="Allows running code in GPU-accelerated runtimes such as CUDA and PyTorch." xml:space="preserve">
+    <value>Permite executar código em tempos de execução acelerados por GPU, como CUDA e PyTorch.</value>
+  </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Permite a eliminação permanente de funções.</value>
   </data>
@@ -95,6 +98,9 @@
   </data>
   <data name="Reboot This App" xml:space="preserve">
     <value>Reiniciar Esta Aplicação</value>
+  </data>
+  <data name="Run GPU Code" xml:space="preserve">
+    <value>Executar Código GPU</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Ver Trabalhos em Segundo Plano</value>

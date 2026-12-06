@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Sign in to run code that requires a GPU." xml:space="preserve">
+      <data name="GPU execution rate limit exceeded. Maximum {0} runs per minute." xml:space="preserve">
+    <value>Limite de taxa de execução de GPU excedido. Máximo de {0} execuções por minuto.</value>
+  </data>
+  <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>Inicie sessão para executar código que requer uma GPU.</value>
   </data>
   <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
@@ -26,6 +29,9 @@
   </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>A imagem de tempo de execução para {0} não está pronta. Por favor, tente novamente após a conclusão do aquecimento da imagem.</value>
+  </data>
+  <data name="You do not have permission to run code that requires a GPU." xml:space="preserve">
+    <value>Não tem permissão para executar código que requer uma GPU.</value>
   </data>
 
 </root>
