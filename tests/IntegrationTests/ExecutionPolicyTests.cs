@@ -292,7 +292,7 @@ public class ExecutionPolicyTests : TestBase
         var task = CreateRunner(queue, commands).RunCode("echo hi", new BashLang());
         await commands.OneStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
         var args = commands.RunArguments.Single();
-        StringAssert.Contains(args, "-e NVIDIA_VISIBLE_DEVICES=none");
+        StringAssert.Contains(args, "-e NVIDIA_VISIBLE_DEVICES=void");
         Assert.DoesNotContain("--gpus", args);
         StringAssert.Contains(args, "--user 65534:65534");
         StringAssert.Contains(args, "--cap-drop=ALL");
