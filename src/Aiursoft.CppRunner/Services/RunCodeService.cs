@@ -12,6 +12,7 @@ public class RunCodeService(
     CommandService commandService,
     CanonQueue queue,
     IDockerImageClient images,
+    IRuntimeImageWarmupScheduler warmupScheduler,
     IHostApplicationLifetime lifetime,
     IStringLocalizer<RunCodeService> localizer,
     ExecutionQueue executionQueue,
@@ -69,8 +70,10 @@ public class RunCodeService(
             };
         }
 
-        if (!await images.IsAvailableAsync(lang.GetDockerImagePullEndpoint(_prefix), linkedCancellation.Token))
+        var image = lang.GetDockerImagePullEndpoint(_prefix);
+        if (!await images.IsAvailableAsync(image, linkedCancellation.Token))
         {
+            warmupScheduler.TryEnqueueWarmup(image);
             var message = localizer["The runtime image for {0} is not ready. Please retry after image warmup completes.", lang.LangDisplayName].Value;
             return new CodeResult { ResultCode = 75, Output = message, Error = message };
         }
@@ -116,7 +119,7 @@ public class RunCodeService(
                 ? $"--gpus all --cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}"
                 : $"--cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}";
             var command =
-                $"run --pull=never --rm --name {buildId} {securityOptions} {resourceOptions} --network none -v {folder}:/app:ro {lang.GetDockerImagePullEndpoint(_prefix)} sh -c \"{lang.RunCommand}\"";
+                $"run --pull=never --rm --name {buildId} {securityOptions} {resourceOptions} --network none -v {folder}:/app:ro {image} sh -c \"{lang.RunCommand}\"";
             var (resultCode, output, error) = await commandService.RunCommandAsync(
                 bin: "docker",
                 arg: command,

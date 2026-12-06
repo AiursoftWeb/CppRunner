@@ -1,5 +1,8 @@
 using System.Net;
+using Aiursoft.Canon.ScheduledTasks;
 using Aiursoft.Canon.TaskQueue;
+using Aiursoft.CppRunner.Services;
+using Aiursoft.CppRunner.Services.BackgroundJobs;
 
 namespace Aiursoft.CppRunner.Tests.IntegrationTests;
 
@@ -9,6 +12,21 @@ namespace Aiursoft.CppRunner.Tests.IntegrationTests;
 [TestClass]
 public class BackgroundJobsTests : TestBase
 {
+    [TestMethod]
+    public void RuntimeImageWarmupJobIsRegisteredAsScheduledTask()
+    {
+        var scheduledTasks = Server!.Services.GetRequiredService<IEnumerable<ScheduledTaskRegistration>>().ToList();
+        var warmupSchedule = scheduledTasks.SingleOrDefault(t => t.JobType == typeof(RuntimeImageWarmupJob));
+
+        Assert.IsNotNull(warmupSchedule);
+        Assert.AreEqual(TimeSpan.FromHours(1), warmupSchedule.Period);
+        Assert.AreEqual(TimeSpan.FromMinutes(30), warmupSchedule.StartDelay);
+        Assert.IsTrue(warmupSchedule.SkipIfStacked);
+
+        var scheduler = Server.Services.GetRequiredService<IRuntimeImageWarmupScheduler>();
+        Assert.IsInstanceOfType<RuntimeImageWarmupScheduler>(scheduler);
+    }
+
     [TestMethod]
     public async Task JobQueueBasicOperationsTest()
     {
