@@ -3,6 +3,7 @@ using System.Threading.RateLimiting;
 using Aiursoft.CSTools.Tools;
 using Aiursoft.DbTools.Switchable;
 using Aiursoft.Scanner;
+using Aiursoft.CppRunner.Authorization;
 using Aiursoft.CppRunner.Configuration;
 using Aiursoft.WebTools.Abstractions.Models;
 using Aiursoft.CppRunner.InMemory;
@@ -140,9 +141,13 @@ public class Startup : IWebStartup
             .WithListToolsHandler((request, _) =>
             {
                 var langs = request.Services!.GetRequiredService<IEnumerable<ILang>>();
+                var httpContextAccessor = request.Services!.GetRequiredService<IHttpContextAccessor>();
                 var logger = request.Services!.GetRequiredService<ILogger<Startup>>();
+                var canRunGpu = httpContextAccessor.HttpContext?.User
+                    .HasClaim(AppPermissions.Type, AppPermissionNames.CanRunGpuCode) == true;
+                var visibleLangs = canRunGpu ? langs : langs.Where(l => !l.NeedGpu);
                 logger.LogInformation("List tools...");
-                var tools = langs.Select(l => new Tool
+                var tools = visibleLangs.Select(l => new Tool
                     {
                         Name = $"run_{l.LangName}",
                         Description = $"Compile and run {l.LangDisplayName} code and get output and error results. No external libraries are supported. No user input support.",
