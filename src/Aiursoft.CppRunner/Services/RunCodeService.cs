@@ -157,7 +157,7 @@ public class RunCodeService(
                 "-e DOTNET_NOLOGO=1";
             var resourceOptions = lang.NeedGpu
                 ? $"--gpus device={_gpuDevice},capabilities=compute -e NVIDIA_VISIBLE_DEVICES={_gpuDevice} -e NVIDIA_DRIVER_CAPABILITIES=compute --cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}"
-                : $"-e NVIDIA_VISIBLE_DEVICES=none --cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}";
+                : $"-e NVIDIA_VISIBLE_DEVICES=void --cpus={cpuLimit} --memory={memoryLimit} --memory-swap={memoryLimit}";
             var command =
                 $"run --pull=never --rm --name {buildId} {securityOptions} {resourceOptions} --network none -v {folder}:/app:ro {image} sh -c \"{lang.RunCommand}\"";
             var (resultCode, output, error) = await commandService.RunCommandAsync(
