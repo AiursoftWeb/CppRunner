@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Text.RegularExpressions;
 using Aiursoft.Canon;
 using Aiursoft.CSTools.Services;
@@ -28,16 +29,15 @@ public class HasGpuService(
         var t1 = LsPciHasNvidia();
         var t2 = NvidiaSmiReady();
         var t3 = HasNvidiaContainerToolkit();
-        var t4 = IsGpuUuidConsistent();
         var t5 = IsDockerRuntimeNvidia();
 
-        await Task.WhenAll(t1, t2, t3, t4, t5);
+        await Task.WhenAll(t1, t2, t3, t5);
 
         var lsPciHasNvidia = t1.Result;
         var nvidiaSmiReady = t2.Result;
         var hasNvidiaContainerToolkit = t3.Result;
-        var isGpuUuidConsistent = t4.Result;
         var isDockerRuntimeNvidia = t5.Result;
+        var isGpuUuidConsistent = nvidiaSmiReady && hasNvidiaContainerToolkit && await IsGpuUuidConsistent();
 
         var finalResult =
             (lsPciHasNvidia &&
@@ -58,7 +58,7 @@ public class HasGpuService(
         if (!hasNvidiaContainerToolkit)
             logger.LogWarning("nvidia-container-toolkit is not installed. Can you make sure it is installed and configured?");
 
-        if (!isGpuUuidConsistent)
+        if (nvidiaSmiReady && hasNvidiaContainerToolkit && !isGpuUuidConsistent)
             logger.LogWarning("GPU UUIDs are not consistent between nvidia-smi and nvidia-container-cli. This may cause issues with GPU access.");
 
         if (!isDockerRuntimeNvidia)
@@ -147,9 +147,14 @@ public class HasGpuService(
 
             return string.Equals(t1.Result, t2.Result, StringComparison.OrdinalIgnoreCase);
         }
+        catch (Win32Exception ex)
+        {
+            logger.LogDebug(ex, "Skipping GPU UUID consistency check because NVIDIA CLI tools are not installed.");
+            return false;
+        }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Failed to check GPU UUID consistency.");
+            logger.LogWarning(ex, "Failed to check GPU UUID consistency.");
             return false;
         }
     }
