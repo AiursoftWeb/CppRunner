@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Sign in to run code that requires a GPU." xml:space="preserve">
+      <data name="GPU execution rate limit exceeded. Maximum {0} runs per minute." xml:space="preserve">
+    <value>GPU 執行速率限制已超過。每分鐘最多 {0} 次執行。</value>
+  </data>
+  <data name="Sign in to run code that requires a GPU." xml:space="preserve">
     <value>請登入以執行需要使用 GPU 的程式碼。</value>
   </data>
   <data name="Source code exceeds the maximum allowed size of {0} bytes." xml:space="preserve">
@@ -26,6 +29,9 @@
   </data>
   <data name="The runtime image for {0} is not ready. Please retry after image warmup completes." xml:space="preserve">
     <value>{0} 的執行時映像尚未就緒。請在映像預熱完成後重試。</value>
+  </data>
+  <data name="You do not have permission to run code that requires a GPU." xml:space="preserve">
+    <value>你沒有權限執行需要使用 GPU 的程式碼。</value>
   </data>
 
 </root>

@@ -33,6 +33,9 @@
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Tillåter ändring av användardetaljer som e-post och roller, och kan också återställa användarlösenord.</value>
   </data>
+  <data name="Allows running code in GPU-accelerated runtimes such as CUDA and PyTorch." xml:space="preserve">
+    <value>Tillåter körning av kod i GPU-accelererade körtider såsom CUDA och PyTorch.</value>
+  </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Tillåter permanent borttagning av roller.</value>
   </data>
@@ -95,6 +98,9 @@
   </data>
   <data name="Reboot This App" xml:space="preserve">
     <value>Starta om den här appen</value>
+  </data>
+  <data name="Run GPU Code" xml:space="preserve">
+    <value>Kör GPU-kod</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Visa bakgrundsjobb</value>
