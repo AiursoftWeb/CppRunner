@@ -169,7 +169,7 @@
         <select id="lang-selector" class="form-select form-select-sm" style="max-width:260px;">
             @foreach (var lang in Model.Langs)
             {
-                <option value="@lang.LangName">@Localizer[lang.LangDisplayName]</option>
+                <option value="@lang.LangName">@lang.LangDisplayName</option>
             }
         </select>
 
