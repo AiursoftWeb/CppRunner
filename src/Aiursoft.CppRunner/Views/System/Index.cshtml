@@ -305,7 +305,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
-                <button type="button" class="btn btn-danger btn-restart">@Localizer["Yes, Restart Now"]</button>
+                <button type="button" class="btn btn-danger btn-restart"
+                        data-restarting-text="@Localizer["Restarting..."]"
+                        data-reloading-text="@Localizer["Reloading page..."]">@Localizer["Yes, Restart Now"]</button>
             </div>
         </div>
     </div>
@@ -314,44 +316,5 @@
 @* ReSharper disable once Razor.SectionNotResolved *@
 
 @section scripts {
-    <input type="hidden" id="localized-restarting" value="@Localizer["Restarting..."]" />
-    <input type="hidden" id="localized-reloading" value="@Localizer["Reloading page..."]" />
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const restartButton = document.querySelector('#restartConfirmModal .btn-restart');
-            if (!restartButton) return;
-
-            const localizedRestarting = document.getElementById('localized-restarting').value;
-            const localizedReloading = document.getElementById('localized-reloading').value;
-
-            function startTimer(duration, displayElement) {
-                let timer = duration;
-                displayElement.textContent = localizedRestarting + ` (${timer}s)`;
-                const interval = setInterval(function () {
-                    timer--;
-                    displayElement.textContent = localizedRestarting + ` (${timer}s)`;
-                    if (timer <= 0) {
-                        clearInterval(interval);
-                        displayElement.textContent = localizedReloading;
-                    }
-                }, 1000);
-            }
-
-            restartButton.addEventListener('click', function () {
-                fetch('/System/Shutdown', {
-                    method: 'POST'
-                }).catch(error => console.error('Error sending shutdown request:', error));
-
-                restartButton.disabled = true;
-                const cancelButton = document.querySelector('#restartConfirmModal .btn-secondary');
-                if (cancelButton) {
-                    cancelButton.disabled = true;
-                }
-                startTimer(10, restartButton);
-                setTimeout(function () {
-                    window.location.reload();
-                }, 10000);
-            });
-        });
-    </script>
+    <script src="~/scripts/system.js" asp-append-version="true"></script>
 }
