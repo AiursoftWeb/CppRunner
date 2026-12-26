@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -21,7 +22,7 @@
     <value>Terminé à</value>
   </data>
   <data name="Error message" xml:space="preserve">
-    <value>Message d'erreur</value>
+    <value>Message d&apos;erreur</value>
   </data>
   <data name="Job ID" xml:space="preserve">
     <value>ID de tâche</value>
@@ -30,7 +31,7 @@
     <value>Nom du travail</value>
   </data>
   <data name="Queue Name" xml:space="preserve">
-    <value>Nom de la file d'attente</value>
+    <value>Nom de la file d&apos;attente</value>
   </data>
   <data name="Queued at" xml:space="preserve">
     <value>Mis en file à</value>

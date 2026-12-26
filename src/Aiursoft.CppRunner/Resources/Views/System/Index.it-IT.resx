@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -26,14 +27,14 @@
   <data name=".NET Version" xml:space="preserve">
     <value>Versione .NET</value>
   </data>
-  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
-    <value>Una panoramica dell'ambiente server dell'applicazione, del processo e del contesto della richiesta corrente.</value>
+  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+    <value>Una panoramica dell&apos;ambiente server dell&apos;applicazione, del processo e del contesto della richiesta corrente.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
     <value>Applicato / Definito</value>
   </data>
   <data name="Are you sure you want to restart the application? This action is irreversible and will terminate all active connections." xml:space="preserve">
-    <value>Sei sicuro di voler riavviare l'applicazione? Questa azione è irreversibile e terminerà tutte le connessioni attive.</value>
+    <value>Sei sicuro di voler riavviare l&apos;applicazione? Questa azione è irreversibile e terminerà tutte le connessioni attive.</value>
   </data>
   <data name="CPU Architecture" xml:space="preserve">
     <value>Architettura CPU</value>
@@ -165,7 +166,7 @@
     <value>Tabella</value>
   </data>
   <data name="This will gracefully shut down the application. A process manager is expected to restart it." xml:space="preserve">
-    <value>Questo arresterà correttamente l'applicazione. Si prevede che un gestore dei processi la riavvii.</value>
+    <value>Questo arresterà correttamente l&apos;applicazione. Si prevede che un gestore dei processi la riavvii.</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
     <value>Numero di thread</value>

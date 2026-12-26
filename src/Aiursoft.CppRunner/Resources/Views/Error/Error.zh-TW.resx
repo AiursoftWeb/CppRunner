@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -74,7 +75,7 @@
   <data name="Unauthorized" xml:space="preserve">
     <value>未授權</value>
   </data>
-  <data name="We're sorry, something went wrong while processing your request." xml:space="preserve">
+  <data name="We&apos;re sorry, something went wrong while processing your request." xml:space="preserve">
     <value>很抱歉，處理您的請求時發生了錯誤。</value>
   </data>
   <data name="Your browser sent a request that this server could not understand." xml:space="preserve">
