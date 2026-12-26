@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -63,13 +64,13 @@
     <value>Développement et exécution manuelle</value>
   </data>
   <data name="Execute `dotnet run` to run the app." xml:space="preserve">
-    <value>Exécutez `dotnet run` pour lancer l'application.</value>
+    <value>Exécutez `dotnet run` pour lancer l&apos;application.</value>
   </data>
   <data name="Execute `npm install` at `wwwroot` folder." xml:space="preserve">
     <value>Exécutez `npm install` dans le dossier `wwwroot`.</value>
   </data>
   <data name="First, install Docker. Then run the following commands in a Linux shell:" xml:space="preserve">
-    <value>Tout d'abord, installez Docker. Ensuite, exécutez les commandes suivantes dans un shell Linux :</value>
+    <value>Tout d&apos;abord, installez Docker. Ensuite, exécutez les commandes suivantes dans un shell Linux :</value>
   </data>
   <data name="GitHub" xml:space="preserve">
     <value>GitHub</value>
@@ -99,7 +100,7 @@
     <value>Prérequis</value>
   </data>
   <data name="Press `F5` to run the app." xml:space="preserve">
-    <value>Appuyez sur `F5` pour exécuter l'application.</value>
+    <value>Appuyez sur `F5` pour exécuter l&apos;application.</value>
   </data>
   <data name="Property" xml:space="preserve">
     <value>Propriété</value>
@@ -132,10 +133,10 @@
     <value>Systemd</value>
   </data>
   <data name="That will start a web server at http://localhost:5000 and you can test the app." xml:space="preserve">
-    <value>Cela démarrera un serveur web sur http://localhost:5000 et vous pourrez tester l'application.</value>
+    <value>Cela démarrera un serveur web sur http://localhost:5000 et vous pourrez tester l&apos;application.</value>
   </data>
   <data name="The default username is:" xml:space="preserve">
-    <value>Le nom d'utilisateur par défaut est :</value>
+    <value>Le nom d&apos;utilisateur par défaut est :</value>
   </data>
   <data name="The following script will install/update this app on your Ubuntu server. Supports Ubuntu 25.04." xml:space="preserve">
     <value>Le script suivant installera/mettra à jour cette application sur votre serveur Ubuntu. Prend en charge Ubuntu 25.04.</value>
@@ -146,7 +147,7 @@
   <data name="Visit {0}." xml:space="preserve">
     <value>Visitez {0}.</value>
   </data>
-  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>Nous sommes intéressés par vos retours ! Vous pouvez soumettre une suggestion ou une demande de fonctionnalité via le suivi des problèmes.</value>
   </data>
   <data name="and the default password is:" xml:space="preserve">

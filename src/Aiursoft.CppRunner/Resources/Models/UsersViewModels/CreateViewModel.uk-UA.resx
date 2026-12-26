@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -21,7 +22,7 @@
     <value>Електронна адреса</value>
   </data>
   <data name="Name" xml:space="preserve">
-    <value>Ім'я</value>
+    <value>Ім&apos;я</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Пароль</value>
@@ -30,7 +31,7 @@
     <value>Поле {0} не є дійсною email-адресою.</value>
   </data>
   <data name="The {0} is required." xml:space="preserve">
-    <value>Поле {0} є обов'язковим.</value>
+    <value>Поле {0} є обов&apos;язковим.</value>
   </data>
   <data name="The {0} must be at least {1} characters long." xml:space="preserve">
     <value>{0} має містити принаймні {1} символів.</value>
@@ -42,7 +43,7 @@
     <value>Довжина {0} не може перевищувати {1} символів.</value>
   </data>
   <data name="User name" xml:space="preserve">
-    <value>Ім'я користувача</value>
+    <value>Ім&apos;я користувача</value>
   </data>
 
 </root>

@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -21,7 +22,7 @@
     <value>Tous les rôles</value>
   </data>
   <data name="Avatar file" xml:space="preserve">
-    <value>Fichier d'avatar</value>
+    <value>Fichier d&apos;avatar</value>
   </data>
   <data name="Email Address" xml:space="preserve">
     <value>Adresse e-mail</value>
@@ -36,13 +37,13 @@
     <value>Réinitialiser le mot de passe (laisser vide pour conserver le même mot de passe)</value>
   </data>
   <data name="The avatar file is invalid. Please upload it again." xml:space="preserve">
-    <value>Le fichier d'avatar est invalide. Veuillez le téléverser à nouveau.</value>
+    <value>Le fichier d&apos;avatar est invalide. Veuillez le téléverser à nouveau.</value>
   </data>
   <data name="The avatar file is required." xml:space="preserve">
-    <value>Le fichier d'avatar est requis.</value>
+    <value>Le fichier d&apos;avatar est requis.</value>
   </data>
   <data name="The {0} is not a valid email address." xml:space="preserve">
-    <value>Le {0} n'est pas une adresse e-mail valide.</value>
+    <value>Le {0} n&apos;est pas une adresse e-mail valide.</value>
   </data>
   <data name="The {0} is required." xml:space="preserve">
     <value>Le {0} est requis.</value>
@@ -54,7 +55,7 @@
     <value>Le {0} ne doit pas dépasser {1} caractère(s).</value>
   </data>
   <data name="User name" xml:space="preserve">
-    <value>Nom d'utilisateur</value>
+    <value>Nom d&apos;utilisateur</value>
   </data>
 
 </root>

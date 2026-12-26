@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -45,7 +46,7 @@
     <value>Impostazioni globali</value>
   </data>
   <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
-    <value>Gestisci le impostazioni globali dell'applicazione. Le sostituzioni di configurazione sono di sola lettura.</value>
+    <value>Gestisci le impostazioni globali dell&apos;applicazione. Le sostituzioni di configurazione sono di sola lettura.</value>
   </data>
   <data name="Not configured" xml:space="preserve">
     <value>Non configurato</value>
@@ -66,7 +67,7 @@
     <value>Configurazione del sistema</value>
   </data>
   <data name="This setting is overridden by configuration." xml:space="preserve">
-    <value>Quest'impostazione è sovrascritta dalla configurazione.</value>
+    <value>Quest&apos;impostazione è sovrascritta dalla configurazione.</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Valore</value>
