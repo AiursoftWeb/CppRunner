@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -27,7 +26,7 @@
   <data name=".NET Version" xml:space="preserve">
     <value>Έκδοση .NET</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
     <value>Μια επισκόπηση του περιβάλλοντος διακομιστή, της διεργασίας και του τρέχοντος πλαισίου αιτήματος της εφαρμογής.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
@@ -40,7 +39,7 @@
     <value>Αρχιτεκτονική CPU</value>
   </data>
   <data name="CPU Cores" xml:space="preserve">
-    <value>Πύρηνοι CPU</value>
+    <value>Πυρήνες CPU</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
@@ -58,7 +57,7 @@
     <value>Μεταφορές Βάσης Δεδομένων</value>
   </data>
   <data name="Database Table Counts" xml:space="preserve">
-    <value>Αριθμοί Πινάκων Βάσης Δεδομένων</value>
+    <value>Πλήθος Πινάκων Βάσης Δεδομένων</value>
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Κατάλογος</value>
@@ -76,7 +75,7 @@
     <value>Λειτουργία GC</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
-    <value>Αριθμός χειριδίων</value>
+    <value>Αριθμός Handles</value>
   </data>
   <data name="Header" xml:space="preserve">
     <value>Κεφαλίδα</value>
@@ -109,7 +108,7 @@
     <value>Εκκρεμείς: {0}</value>
   </data>
   <data name="Process Architecture" xml:space="preserve">
-    <value>Τεχνολογία διεργασίας</value>
+    <value>Αρχιτεκτονική Διεργασίας</value>
   </data>
   <data name="Property" xml:space="preserve">
     <value>Ιδιότητα</value>
@@ -169,7 +168,7 @@
     <value>Αυτό θα τερματίσει την εφαρμογή με ασφάλεια. Αναμένεται ότι ένας διαχειριστής διεργασιών θα την επανεκκινήσει.</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
-    <value>Αριθμός Διεργασιών</value>
+    <value>Αριθμός Νημάτων</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>Χρόνος Λειτουργίας</value>

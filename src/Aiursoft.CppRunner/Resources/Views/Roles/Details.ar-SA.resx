@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,13 +27,13 @@
     <value>العودة إلى قائمة الأدوار</value>
   </data>
   <data name="Delete this Role" xml:space="preserve">
-    <value>حذف هذه الصلاحية</value>
+    <value>حذف هذا الدور</value>
   </data>
   <data name="Edit this Role" xml:space="preserve">
-    <value>تعديل هذه الصلاحية</value>
+    <value>تعديل هذا الدور</value>
   </data>
   <data name="No users are currently assigned to this role." xml:space="preserve">
-    <value>لا يوجد مستخدمون معينون حاليًا لهذه الصلاحية.</value>
+    <value>لا يوجد مستخدمون معينون حاليًا لهذا الدور.</value>
   </data>
   <data name="Permissions Granted" xml:space="preserve">
     <value>الصلاحيات الممنوحة</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -27,7 +26,7 @@
   <data name=".NET Version" xml:space="preserve">
     <value>.NET संस्करण</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
     <value>एप्लिकेशन के सर्वर वातावरण, प्रक्रिया, और वर्तमान अनुरोध संदर्भ का एक अवलोकन।</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
@@ -49,7 +48,7 @@
     <value>एप्लिकेशन पुनरारंभ की पुष्टि करें</value>
   </data>
   <data name="Created" xml:space="preserve">
-    <value>निर्मित</value>
+    <value>बनाया गया</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
     <value>खतरा क्षेत्र</value>
@@ -58,7 +57,7 @@
     <value>डेटाबेस माइग्रेशन</value>
   </data>
   <data name="Database Table Counts" xml:space="preserve">
-    <value>डेटाबेस टेबल गणना</value>
+    <value>डेटाबेस तालिका गणना</value>
   </data>
   <data name="Directory" xml:space="preserve">
     <value>डायरेक्टरी</value>
@@ -100,7 +99,7 @@
     <value>विधि</value>
   </data>
   <data name="Migration" xml:space="preserve">
-    <value>प्रवास</value>
+    <value>माइग्रेशन</value>
   </data>
   <data name="Path" xml:space="preserve">
     <value>पथ</value>
@@ -109,10 +108,10 @@
     <value>लंबित: {0}</value>
   </data>
   <data name="Process Architecture" xml:space="preserve">
-    <value>प्रक्रिया आर्किटेक्चर</value>
+    <value>प्रक्रिया वास्तुकला</value>
   </data>
   <data name="Property" xml:space="preserve">
-    <value>संपत्ति</value>
+    <value>गुण</value>
   </data>
   <data name="Protocol" xml:space="preserve">
     <value>प्रोटोकॉल</value>
@@ -169,7 +168,7 @@
     <value>यह एप्लिकेशन को सुरुचिपूर्ण ढंग से बंद कर देगा। अपेक्षा है कि एक प्रक्रिया प्रबंधक इसे पुनः आरंभ करेगा।</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
-    <value>थ्रेड की संख्या</value>
+    <value>थ्रेड काउंट</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>अपटाइम</value>

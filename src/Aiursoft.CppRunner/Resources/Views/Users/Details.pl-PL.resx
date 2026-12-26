@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -21,7 +20,7 @@
       <data name="Account Details" xml:space="preserve">
     <value>Dane konta</value>
   </data>
-  <data name="An overview of the user&apos;s profile, assigned roles, and effective permissions." xml:space="preserve">
+  <data name="An overview of the user's profile, assigned roles, and effective permissions." xml:space="preserve">
     <value>Przegląd profilu użytkownika, przypisanych ról i obowiązujących uprawnień.</value>
   </data>
   <data name="Assigned Roles" xml:space="preserve">
@@ -58,7 +57,7 @@
     <value>Szczegóły profilu</value>
   </data>
   <data name="This user has no effective permissions." xml:space="preserve">
-    <value>Ten użytkownik nie ma żadnych skutecznych uprawnień.</value>
+    <value>Ten użytkownik nie ma żadnych obowiązujących uprawnień.</value>
   </data>
   <data name="This user has not been assigned any roles." xml:space="preserve">
     <value>Ten użytkownik nie ma przypisanych żadnych ról.</value>

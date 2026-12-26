@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>مُعدّ</value>
   </data>
   <data name="Configured - enter a new value to replace" xml:space="preserve">
-    <value>تم التكوين - أدخل قيمة جديدة للاستبدال</value>
+    <value>مُعدّ - أدخل قيمة جديدة للاستبدال</value>
   </data>
   <data name="Description" xml:space="preserve">
     <value>الوصف</value>
@@ -43,13 +42,13 @@
     <value>أدخل السر</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
-    <value>الإعدادات العالمية</value>
+    <value>الإعدادات العامة</value>
   </data>
   <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
-    <value>إدارة إعدادات التطبيق العالمية. الإعدادات المُعدَّلة حسب التهيئة تكون فقط للقراءة.</value>
+    <value>إدارة إعدادات التطبيق العامة. التجاوزات المُعرّفة في التهيئة تكون للقراءة فقط.</value>
   </data>
   <data name="Not configured" xml:space="preserve">
-    <value>غير مُهيّأ</value>
+    <value>غير مُهيأ</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>إعادة تعيين</value>
@@ -67,7 +66,7 @@
     <value>تكوين النظام</value>
   </data>
   <data name="This setting is overridden by configuration." xml:space="preserve">
-    <value>تم تجاوز إعداد هذا الإعداد من خلال التهيئة.</value>
+    <value>تم تجاوز هذا الإعداد من خلال التهيئة.</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>القيمة</value>

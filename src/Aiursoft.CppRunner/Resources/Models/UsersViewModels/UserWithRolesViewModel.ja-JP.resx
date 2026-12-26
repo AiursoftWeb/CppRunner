@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>アバターの相対パス</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>メール</value>
+    <value>電子メール</value>
   </data>
   <data name="Id" xml:space="preserve">
     <value>ID</value>
@@ -31,7 +30,7 @@
     <value>名前</value>
   </data>
   <data name="Roles" xml:space="preserve">
-    <value>ロール</value>
+    <value>役割</value>
   </data>
   <data name="User name" xml:space="preserve">
     <value>ユーザー名</value>

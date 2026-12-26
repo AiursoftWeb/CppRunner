@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -49,10 +48,10 @@
     <value>مراقبة وإدارة صفوف المهام الخلفية وحالة تنفيذها.</value>
   </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
-    <value>مراقبة وإدارة طوابير الوظائف الخلفية. قم بتشغيل أي وظيفة مسجلة يدويًا أو اترك المجدول يشغلها تلقائيًا.</value>
+    <value>مراقبة وإدارة طوابير المهام الخلفية. تشغيل أي مهمة مسجلة يدويًا أو اترك المجدول يقوم بتشغيلها تلقائيًا.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
-    <value>لم يتم التنفيذ</value>
+    <value>لم يتم التنفيذ بعد</value>
   </data>
   <data name="New Job A" xml:space="preserve">
     <value>مهمة جديدة أ</value>
@@ -61,13 +60,13 @@
     <value>وظيفة جديدة ب</value>
   </data>
   <data name="No background jobs are registered. Add jobs using services.AddBackgroundJob&lt;TJob&gt;() in Startup.cs." xml:space="preserve">
-    <value>لا توجد مهام خلفية مسجلة. أضف مهام باستخدام خدمات.AddBackgroundJob&lt;TJob&gt;() في Startup.cs.</value>
+    <value>لا توجد مهام خلفية مسجلة. أضف المهام باستخدام services.AddBackgroundJob&lt;TJob&gt;() في Startup.cs.</value>
   </data>
   <data name="No jobs" xml:space="preserve">
     <value>لا وظائف</value>
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
-    <value>لم يتم تشغيل أي مهام في الساعة الماضية.</value>
+    <value>لم يتم تشغيل أي مهام في الساعة الأخيرة.</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>معلّق</value>
@@ -82,7 +81,7 @@
     <value>اسم الطابور</value>
   </data>
   <data name="Queued At" xml:space="preserve">
-    <value>مُنتَظِر في</value>
+    <value>أُضيف إلى الطابور في</value>
   </data>
   <data name="Recent Execution History" xml:space="preserve">
     <value>سجل التنفيذ الأخير</value>
@@ -100,7 +99,7 @@
     <value>تشغيل الآن</value>
   </data>
   <data name="last hour" xml:space="preserve">
-    <value>الساعة الأخيرة</value>
+    <value>الساعة الماضية</value>
   </data>
 
 </root>

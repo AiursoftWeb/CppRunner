@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>İzin verilen uzantılar</value>
   </data>
   <data name="Choice options" xml:space="preserve">
-    <value>Seçenek seçenekleri</value>
+    <value>Seçenekler</value>
   </data>
   <data name="Default value" xml:space="preserve">
     <value>Varsayılan değer</value>
@@ -31,7 +30,7 @@
     <value>Açıklama</value>
   </data>
   <data name="Is Configured" xml:space="preserve">
-    <value>Yapılandırıldı</value>
+    <value>Yapılandırıldı mı</value>
   </data>
   <data name="Is overridden by config" xml:space="preserve">
     <value>Yapılandırma tarafından geçersiz kılınır</value>
@@ -40,19 +39,19 @@
     <value>Anahtar</value>
   </data>
   <data name="Max Size (MB)" xml:space="preserve">
-    <value>Maksimum Boyut (MB)</value>
+    <value>Maks. Boyut (MB)</value>
   </data>
   <data name="Max size in MB" xml:space="preserve">
     <value>MB cinsinden maksimum boyut</value>
   </data>
   <data name="Name" xml:space="preserve">
-    <value>Ad</value>
+    <value>İsim</value>
   </data>
   <data name="Subfolder" xml:space="preserve">
     <value>Alt klasör</value>
   </data>
   <data name="The {0} is required." xml:space="preserve">
-    <value>{0} alanı zorunludur.</value>
+    <value>{0} zorunludur.</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tip</value>

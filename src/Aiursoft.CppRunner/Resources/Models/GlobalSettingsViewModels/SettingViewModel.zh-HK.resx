@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>允許的副檔名</value>
   </data>
   <data name="Choice options" xml:space="preserve">
-    <value>選項</value>
+    <value>選擇選項</value>
   </data>
   <data name="Default value" xml:space="preserve">
     <value>預設值</value>
@@ -34,13 +33,13 @@
     <value>已設定</value>
   </data>
   <data name="Is overridden by config" xml:space="preserve">
-    <value>已被配置覆寫</value>
+    <value>被配置覆寫</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>鍵</value>
   </data>
   <data name="Max Size (MB)" xml:space="preserve">
-    <value>最大大小 (MB)</value>
+    <value>最大容量（MB）</value>
   </data>
   <data name="Max size in MB" xml:space="preserve">
     <value>最大大小（MB）</value>
@@ -52,7 +51,7 @@
     <value>子資料夾</value>
   </data>
   <data name="The {0} is required." xml:space="preserve">
-    <value>{0}為必填項目。</value>
+    <value>必須填寫{0}。</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>類型</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -34,13 +33,13 @@
     <value>Está configurado</value>
   </data>
   <data name="Is overridden by config" xml:space="preserve">
-    <value>É substituído pela configuração</value>
+    <value>Substituído pela configuração</value>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Chave</value>
   </data>
   <data name="Max Size (MB)" xml:space="preserve">
-    <value>Tamanho Máximo (MB)</value>
+    <value>Tamanho máximo (MB)</value>
   </data>
   <data name="Max size in MB" xml:space="preserve">
     <value>Tamanho máximo em MB</value>

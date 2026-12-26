@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -25,10 +24,10 @@
     <value>Uredi ulogu</value>
   </data>
   <data name="Manage Permissions for this Role" xml:space="preserve">
-    <value>Upravljanje dopustima za ovu ulogu</value>
+    <value>Upravljaj dopuštenjima za ovu ulogu</value>
   </data>
   <data name="Role Details and Permissions" xml:space="preserve">
-    <value>Detalji uloge i dopuštenja</value>
+    <value>Detalji i dopuštenja uloge</value>
   </data>
   <data name="Role Name" xml:space="preserve">
     <value>Naziv uloge</value>
@@ -37,7 +36,7 @@
     <value>Spremi promjene</value>
   </data>
   <data name="This role is synchronized from an OpenID Connect (OIDC) provider. Any modifications made here (e.g., to the name) may cause conflicts during the next data sync. For permanent changes, please update the role directly on your OIDC provider." xml:space="preserve">
-    <value>Ova uloga je sinhronizirana s OpenID Connect (OIDC) pružateljem. Sve izmjene napravljene ovdje (npr. imena) mogu uzrokovati sukobe tijekom sljedeće sinhronizacije podataka. Za trajne promjene, ažurirajte ulogu izravno na svom OIDC pružatelju.</value>
+    <value>Ova uloga je sinkronizirana s OpenID Connect (OIDC) pružateljem. Sve izmjene napravljene ovdje (npr. naziva) mogu uzrokovati sukobe tijekom sljedeće sinkronizacije podataka. Za trajne promjene, ažurirajte ulogu izravno na svom OIDC pružatelju.</value>
   </data>
   <data name="Warning!" xml:space="preserve">
     <value>Upozorenje!</value>

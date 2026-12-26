@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -25,19 +24,19 @@
     <value>キャンセル</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
-    <value>危険区域</value>
+    <value>危険ゾーン</value>
   </data>
   <data name="Delete Account" xml:space="preserve">
-    <value>アカウントを削除する</value>
+    <value>アカウントを削除</value>
   </data>
   <data name="Delete Account Data" xml:space="preserve">
-    <value>アカウントデータを削除</value>
+    <value>アカウントデータを削除する</value>
   </data>
   <data name="This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone." xml:space="preserve">
-    <value>この操作により、サーバー上のすべてのデータが完全に削除されます。これにはプロフィール、コメント、いいね、お気に入りなどが含まれます。この操作は元に戻せません。</value>
+    <value>この操作により、すべてのデータが当社のサーバーから完全に削除されます。これには、プロフィール、コメント、いいね！、お気に入りなどが含まれます。この操作は取り消せません。</value>
   </data>
   <data name="Yes, delete my account" xml:space="preserve">
-    <value>はい、アカウントを削除します</value>
+    <value>はい、アカウントを削除する</value>
   </data>
 
 </root>

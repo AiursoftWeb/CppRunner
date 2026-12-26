@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value>危險區域</value>
   </data>
   <data name="Delete your account" xml:space="preserve">
-    <value>刪除您的帳戶</value>
+    <value>刪除您的帳號</value>
   </data>
   <data name="Delete your account data" xml:space="preserve">
     <value>刪除您的帳戶資料</value>
@@ -54,10 +53,10 @@
   <data name="Success!" xml:space="preserve">
     <value>成功！</value>
   </data>
-  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the" xml:space="preserve">
+  <data name="You can't change your password because local authentication is disabled. Please edit your profile from the" xml:space="preserve">
     <value>由於本機驗證已停用，您無法變更密碼。請從</value>
   </data>
-  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the auth provider." xml:space="preserve">
+  <data name="You can't change your password because local authentication is disabled. Please edit your profile from the auth provider." xml:space="preserve">
     <value>由於本地驗證已停用，您無法變更密碼。請從驗證提供者編輯您的個人資料。</value>
   </data>
   <data name="auth provider" xml:space="preserve">

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,19 +30,19 @@
     <value>E-pošta</value>
   </data>
   <data name="No roles have this permission." xml:space="preserve">
-    <value>Nijedna uloga nema ovu dozvolu.</value>
+    <value>Nijedna uloga nema ovo dopuštenje.</value>
   </data>
   <data name="No users have this permission." xml:space="preserve">
     <value>Nijedan korisnik nema ovu dozvolu.</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
-    <value>Detalji dopuštenja</value>
+    <value>Detalji dozvole</value>
   </data>
   <data name="Permission Information" xml:space="preserve">
     <value>Informacije o dopuštenju</value>
   </data>
   <data name="Permission Key" xml:space="preserve">
-    <value>Ključ dopuštenja</value>
+    <value>Ključ dozvole</value>
   </data>
   <data name="Permission Name" xml:space="preserve">
     <value>Naziv dopuštenja</value>
@@ -61,7 +60,7 @@
     <value>Sljedeći korisnici imaju ovu dozvolu putem svojih članstava u ulogama.</value>
   </data>
   <data name="User Name" xml:space="preserve">
-    <value>Korisničko ime</value>
+    <value>Ime korisnika</value>
   </data>
   <data name="Users with this Permission" xml:space="preserve">
     <value>Korisnici s ovom dozvolom</value>

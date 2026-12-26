@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,7 +30,7 @@
     <value>Aiursoft</value>
   </data>
   <data name="Always create a personal fork before submitting PRs." xml:space="preserve">
-    <value>在提交 PR 之前，请务必先创建个人分支。</value>
+    <value>在提交 PR 之前，请务必先创建个人 Fork。</value>
   </data>
   <data name="Anywhere" xml:space="preserve">
     <value>任意位置</value>
@@ -147,7 +146,7 @@
   <data name="Visit {0}." xml:space="preserve">
     <value>访问 {0}。</value>
   </data>
-  <data name="We&apos;re interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
+  <data name="We're interested in your feedback! You can submit a suggestion or feature request through the issue tracker." xml:space="preserve">
     <value>我们很期待您的反馈！您可以通过问题追踪器提交建议或功能请求。</value>
   </data>
   <data name="and the default password is:" xml:space="preserve">

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -34,7 +33,7 @@
     <value>Ανώνυμος</value>
   </data>
   <data name="Background Jobs" xml:space="preserve">
-    <value>Ημικυκλικές Εργασίες</value>
+    <value>Εργασίες Παρασκηνίου</value>
   </data>
   <data name="Bad Request" xml:space="preserve">
     <value>Λάθος Αίτημα</value>
@@ -55,7 +54,7 @@
     <value>Βιβλιοθήκη Κώδικα</value>
   </data>
   <data name="Code Runner" xml:space="preserve">
-    <value>Code Runner</value>
+    <value>Εκτελεστής Κώδικα</value>
   </data>
   <data name="Create Role" xml:space="preserve">
     <value>Δημιουργία Ρόλου</value>
@@ -103,7 +102,7 @@
     <value>Πληροφορίες</value>
   </data>
   <data name="Internal Server Error" xml:space="preserve">
-    <value>Internal Server Error</value>
+    <value>Εσωτερικό Σφάλμα Διακομιστή</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Μπλοκάρισμα</value>
@@ -154,7 +153,7 @@
     <value>Εκτελεστής</value>
   </data>
   <data name="Self Host" xml:space="preserve">
-    <value>Αυτοσχεδιασμένη Ξενονδότηση</value>
+    <value>Αυτοφιλοξενία</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Ρυθμίσεις</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,10 +30,10 @@
     <value>Elimina account</value>
   </data>
   <data name="Delete Account Data" xml:space="preserve">
-    <value>Elimina i dati dell&apos;account</value>
+    <value>Elimina i dati dell'account</value>
   </data>
   <data name="This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone." xml:space="preserve">
-    <value>Questa azione cancellerà definitivamente tutti i tuoi dati dai nostri server. Ciò include il tuo profilo, i commenti, i &quot;mi piace&quot; e i preferiti. Questa azione non può essere annullata.</value>
+    <value>Questa azione cancellerà definitivamente tutti i tuoi dati dai nostri server. Questo include il tuo profilo, commenti, like e preferiti. Questa azione non può essere annullata.</value>
   </data>
   <data name="Yes, delete my account" xml:space="preserve">
     <value>Sì, elimina il mio account</value>

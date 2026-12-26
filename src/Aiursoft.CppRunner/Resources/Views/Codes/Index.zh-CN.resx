@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -43,7 +42,7 @@
     <value>我保存的代码</value>
   </data>
   <data name="Open in Runner" xml:space="preserve">
-    <value>在 Runner 中打开</value>
+    <value>在运行器中打开</value>
   </data>
   <data name="Private" xml:space="preserve">
     <value>私有</value>
@@ -57,7 +56,7 @@
   <data name="Visibility" xml:space="preserve">
     <value>可见性</value>
   </data>
-  <data name="You haven&apos;t saved any codes yet." xml:space="preserve">
+  <data name="You haven't saved any codes yet." xml:space="preserve">
     <value>您尚未保存任何代码。</value>
   </data>
 

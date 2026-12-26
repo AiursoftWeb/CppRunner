@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value>Ошибка.</value>
   </data>
   <data name="If you believe you should have access, please contact your system administrator. Or try signing out and signing in again." xml:space="preserve">
-    <value>Если вы считаете, что у вас должно быть доступ, свяжитесь со своим системным администратором. Или попробуйте выйти из системы и войти снова.</value>
+    <value>Если вы считаете, что у вас должен быть доступ, свяжитесь со своим системным администратором. Или попробуйте выйти из системы и войти снова.</value>
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Внутренняя ошибка сервера</value>
@@ -67,7 +66,7 @@
     <value>Извините, у вас нет необходимых разрешений для доступа к этой странице.</value>
   </data>
   <data name="The page you are looking for might have been removed, had its name changed, or is temporarily unavailable." xml:space="preserve">
-    <value>Страница, которую вы ищете, могла быть удалена, изменено её имя или временно недоступна.</value>
+    <value>Страница, которую вы ищете, могла быть удалена, переименована или временно недоступна.</value>
   </data>
   <data name="Try again" xml:space="preserve">
     <value>Попробовать снова</value>
@@ -75,7 +74,7 @@
   <data name="Unauthorized" xml:space="preserve">
     <value>Неавторизовано</value>
   </data>
-  <data name="We&apos;re sorry, something went wrong while processing your request." xml:space="preserve">
+  <data name="We're sorry, something went wrong while processing your request." xml:space="preserve">
     <value>Приносим извинения, во время обработки вашего запроса произошла ошибка.</value>
   </data>
   <data name="Your browser sent a request that this server could not understand." xml:space="preserve">

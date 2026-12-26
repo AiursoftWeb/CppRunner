@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Add New Roles" xml:space="preserve">
-    <value>Adicionar Novos Papéis</value>
+    <value>Adicionar Novas Funções</value>
   </data>
   <data name="Add New Users" xml:space="preserve">
     <value>Adicionar Novos Usuários</value>
@@ -34,7 +33,7 @@
     <value>Permite a modificação de detalhes do usuário, como e-mail e funções, e também pode redefinir senhas de usuário.</value>
   </data>
   <data name="Allows running code in GPU-accelerated runtimes such as CUDA and PyTorch." xml:space="preserve">
-    <value>Permite a execução de código em tempos de execução acelerados por GPU, como CUDA e PyTorch.</value>
+    <value>Permite a execução de código em ambientes de execução acelerados por GPU, como CUDA e PyTorch.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Permite a exclusão permanente de funções.</value>
@@ -76,7 +75,7 @@
     <value>Editar Informações do Usuário</value>
   </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
-    <value>Concede permissão para criar novos cargos.</value>
+    <value>Concede permissão para criar novas funções.</value>
   </data>
   <data name="Grants permission to create new user accounts." xml:space="preserve">
     <value>Concede permissão para criar novas contas de usuário.</value>

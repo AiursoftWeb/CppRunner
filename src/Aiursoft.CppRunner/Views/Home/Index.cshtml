@@ -169,7 +169,10 @@
         <select id="lang-selector" class="form-select form-select-sm" style="max-width:260px;">
             @foreach (var lang in Model.Langs)
             {
-                <option value="@lang.LangName">@lang.LangDisplayName</option>
+#pragma warning disable DL0001
+                var localizedDisplayName = Localizer[lang.LangDisplayName];
+#pragma warning restore DL0001
+                <option value="@lang.LangName">@localizedDisplayName</option>
             }
         </select>
 
