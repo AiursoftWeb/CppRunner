@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -49,7 +48,7 @@
     <value>백그라운드 작업 큐 및 실행 상태를 모니터링하고 관리합니다.</value>
   </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
-    <value>백그라운드 작업 대기열을 모니터링하고 관리합니다. 등록된 작업을 수동으로 트리거하거나 스케줄러가 자동으로 실행되도록 하세요.</value>
+    <value>백그라운드 작업 대기열을 모니터링하고 관리합니다. 등록된 작업을 수동으로 트리거하거나 스케줄러가 자동으로 실행되도록 할 수 있습니다.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>실행되지 않음</value>
@@ -67,7 +66,7 @@
     <value>작업 없음</value>
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
-    <value>최근 1 시간 동안 실행된 작업이 없습니다.</value>
+    <value>지난 1 시간 동안 실행된 작업이 없습니다.</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>대기 중</value>
@@ -76,7 +75,7 @@
     <value>처리 중</value>
   </data>
   <data name="Queue" xml:space="preserve">
-    <value>큐</value>
+    <value>대기열</value>
   </data>
   <data name="Queue Name" xml:space="preserve">
     <value>큐 이름</value>
@@ -85,7 +84,7 @@
     <value>대기열에 추가된 시간</value>
   </data>
   <data name="Recent Execution History" xml:space="preserve">
-    <value>최근 실행 이력</value>
+    <value>최근 실행 기록</value>
   </data>
   <data name="Registered Jobs" xml:space="preserve">
     <value>등록된 작업</value>
@@ -100,7 +99,7 @@
     <value>지금 실행</value>
   </data>
   <data name="last hour" xml:space="preserve">
-    <value>직전 1 시간</value>
+    <value>지난 1 시간</value>
   </data>
 
 </root>

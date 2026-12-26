@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,25 +18,25 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Are you sure you want to delete your account?" xml:space="preserve">
-    <value>Sigur doriți să vă ștergeți contul?</value>
+    <value>Sunteți sigur că doriți să ștergeți contul?</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Anulează</value>
+    <value>Anulare</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
-    <value>Zona Periculoasă</value>
+    <value>Zona periculoasă</value>
   </data>
   <data name="Delete Account" xml:space="preserve">
     <value>Șterge contul</value>
   </data>
   <data name="Delete Account Data" xml:space="preserve">
-    <value>Ștergeți datele contului</value>
+    <value>Șterge datele contului</value>
   </data>
   <data name="This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone." xml:space="preserve">
-    <value>Această acțiune va șterge definitiv toate datele tale de pe serverele noastre. Aceasta include profilul tău, comentariile, aprecierile și favoritele. Această acțiune nu poate fi anulată.</value>
+    <value>Această acțiune va șterge permanent toate datele dvs. de pe serverele noastre. Aceasta include profilul, comentariile, aprecierile și favoritele dvs. Această acțiune nu poate fi anulată.</value>
   </data>
   <data name="Yes, delete my account" xml:space="preserve">
-    <value>Da, șterge contul meu</value>
+    <value>Da, ștergeți contul meu</value>
   </data>
 
 </root>

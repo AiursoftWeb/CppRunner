@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,16 +21,16 @@
     <value>Dodaj nove uloge</value>
   </data>
   <data name="Add New Users" xml:space="preserve">
-    <value>Dodavanje novih korisnika</value>
+    <value>Dodaj nove korisnike</value>
   </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
-    <value>Omogućuje dodjelu ili uklanjanje uloga za bilo kojeg korisnika.</value>
+    <value>Omogućuje dodjeljivanje ili uklanjanje uloga za bilo kojeg korisnika.</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
-    <value>Omogućuje izmjenu imena uloga i njihovih dodijeljenih dopuštenja.</value>
+    <value>Omogućuje izmjenu imena uloga i njihovih dodijeljenih dozvola.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
-    <value>Omogućuje izmjenu korisničkih podataka poput e-pošte i uloga, te omogućuje i resetiranje korisničkih lozinki.</value>
+    <value>Omogućuje izmjenu korisničkih podataka poput e-pošte i uloga, te omogućuje i ponovno postavljanje korisničkih lozinki.</value>
   </data>
   <data name="Allows running code in GPU-accelerated runtimes such as CUDA and PyTorch." xml:space="preserve">
     <value>Omogućuje pokretanje koda u GPU ubrzanim okruženjima poput CUDA i PyTorch.</value>
@@ -40,7 +39,7 @@
     <value>Omogućuje trajno brisanje uloga.</value>
   </data>
   <data name="Allows the permanent deletion of user accounts." xml:space="preserve">
-    <value>Dopuštaje trajno brisanje korisničkih računa.</value>
+    <value>Omogućuje trajno brisanje korisničkih računa.</value>
   </data>
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Omogućuje pregled i izmjenu globalnih postavki aplikacije.</value>
@@ -52,13 +51,13 @@
     <value>Omogućuje pregled nadzorne ploče pozadinskih poslova i upravljanje poslovima.</value>
   </data>
   <data name="Allows viewing the list of all permissions and their assignments to roles and users." xml:space="preserve">
-    <value>Omogućuje pregled popisa svih dopuštenja i njihovih dodijeljenja ulogama i korisnicima.</value>
+    <value>Omogućuje pregled popisa svih dopuštenja i njihovih dodjela ulogama i korisnicima.</value>
   </data>
   <data name="Allows viewing the list of all users." xml:space="preserve">
     <value>Omogućuje pregled popisa svih korisnika.</value>
   </data>
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
-    <value>Omogućuje pregled popisa uloga i njihovih dodijeljenih dozvola.</value>
+    <value>Omogućuje pregled popisa uloga i njihovih dodijeljenih dopuštenja.</value>
   </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Dodijeli uloge korisnicima</value>
@@ -73,16 +72,16 @@
     <value>Uredi informacije o ulozi</value>
   </data>
   <data name="Edit User Information" xml:space="preserve">
-    <value>Uredi korisničke podatke</value>
+    <value>Uređivanje korisničkih informacija</value>
   </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
-    <value>Odobrava ovlasti za stvaranje novih uloga.</value>
+    <value>Daje dopuštenje za stvaranje novih uloga.</value>
   </data>
   <data name="Grants permission to create new user accounts." xml:space="preserve">
-    <value>Daje dopuštenje za stvaranje novih korisničkih računa.</value>
+    <value>Odobrava dopuštenje za stvaranje novih korisničkih računa.</value>
   </data>
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
-    <value>Daje dopuštenje za ponovno pokretanje instance aplikacije. Može uzrokovati prekide dostupnosti, ali će se svi postavke i keš ponovno učitati.</value>
+    <value>Dodjeljuje dopuštenje za ponovno pokretanje instance aplikacije. Može uzrokovati prekide dostupnosti, ali će se sve postavke i predmemorija ponovno učitati.</value>
   </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Upravljanje globalnim postavkama</value>
@@ -103,10 +102,10 @@
     <value>Pokreni GPU kod</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
-    <value>Prikaz pozadinskih poslova</value>
+    <value>Pregled pozadinskih poslova</value>
   </data>
   <data name="View System Context" xml:space="preserve">
-    <value>Pregled sustavnog konteksta</value>
+    <value>Pregled konteksta sustava</value>
   </data>
 
 </root>

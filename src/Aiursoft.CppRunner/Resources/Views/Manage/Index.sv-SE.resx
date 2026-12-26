@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,13 +36,13 @@
     <value>Ändra din profil</value>
   </data>
   <data name="Danger Zone" xml:space="preserve">
-    <value>Faru zon</value>
+    <value>Farlig zon</value>
   </data>
   <data name="Delete your account" xml:space="preserve">
     <value>Ta bort ditt konto</value>
   </data>
   <data name="Delete your account data" xml:space="preserve">
-    <value>Rensa dina kontouppgifter</value>
+    <value>Ta bort dina kontouppgifter</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Lösenord</value>
@@ -52,12 +51,12 @@
     <value>Profil</value>
   </data>
   <data name="Success!" xml:space="preserve">
-    <value>Framgång!</value>
+    <value>Klart!</value>
   </data>
-  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the" xml:space="preserve">
+  <data name="You can't change your password because local authentication is disabled. Please edit your profile from the" xml:space="preserve">
     <value>Du kan inte ändra ditt lösenord eftersom lokal autentisering är inaktiverad. Vänligen redigera din profil från den</value>
   </data>
-  <data name="You can&apos;t change your password because local authentication is disabled. Please edit your profile from the auth provider." xml:space="preserve">
+  <data name="You can't change your password because local authentication is disabled. Please edit your profile from the auth provider." xml:space="preserve">
     <value>Du kan inte ändra ditt lösenord eftersom lokal autentisering är inaktiverad. Vänligen redigera din profil från autentiseringsleverantören.</value>
   </data>
   <data name="auth provider" xml:space="preserve">

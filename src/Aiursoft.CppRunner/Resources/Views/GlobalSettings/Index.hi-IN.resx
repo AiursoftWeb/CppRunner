@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -25,7 +24,7 @@
     <value>कॉन्फ़िग</value>
   </data>
   <data name="Configured" xml:space="preserve">
-    <value>कॉन्फ़िगर किया गया</value>
+    <value>कॉन्फ़िगर्ड</value>
   </data>
   <data name="Configured - enter a new value to replace" xml:space="preserve">
     <value>संरचित - बदलने के लिए नया मान दर्ज करें</value>
@@ -40,16 +39,16 @@
     <value>सक्षम</value>
   </data>
   <data name="Enter secret" xml:space="preserve">
-    <value>गुप्त कूट दर्ज करें</value>
+    <value>गुप्त मान दर्ज करें</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
-    <value>सार्वविक विन्यास</value>
+    <value>ग्लोबल सेटिंग्स</value>
   </data>
   <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
     <value>सभी अनुप्रयोग सेटिंग्स को प्रबंधित करें। कॉन्फ़िगरेशन ओवरराइड्स सिर्फ़ पढ़ने के लिए हैं।</value>
   </data>
   <data name="Not configured" xml:space="preserve">
-    <value>संरचित नहीं</value>
+    <value>कॉन्फ़िगर नहीं किया गया</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>रीसेट</value>

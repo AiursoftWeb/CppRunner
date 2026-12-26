@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -49,7 +48,7 @@
     <value>Pantau dan kelola antrian pekerjaan latar belakang serta status eksekusinya.</value>
   </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
-    <value>Pantau dan kelola antrian pekerjaan latar belakang. Picu pekerjaan terdaftar apa pun secara manual atau biarkan penjadwal menjalankannya secara otomatis.</value>
+    <value>Pantau dan kelola antrean pekerjaan latar belakang. Picu pekerjaan terdaftar apa pun secara manual atau biarkan penjadwal menjalankannya secara otomatis.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>Tidak pernah dieksekusi</value>
@@ -76,7 +75,7 @@
     <value>Memproses</value>
   </data>
   <data name="Queue" xml:space="preserve">
-    <value>Antrian</value>
+    <value>Antrean</value>
   </data>
   <data name="Queue Name" xml:space="preserve">
     <value>Nama Antrian</value>
@@ -85,7 +84,7 @@
     <value>Ditambahkan Pada</value>
   </data>
   <data name="Recent Execution History" xml:space="preserve">
-    <value>Riwayat Eksekusi Terbaru</value>
+    <value>Riwayat Eksekusi Terkini</value>
   </data>
   <data name="Registered Jobs" xml:space="preserve">
     <value>Pekerjaan Terdaftar</value>
@@ -97,7 +96,7 @@
     <value>Berhasil</value>
   </data>
   <data name="Trigger Now" xml:space="preserve">
-    <value>Picu Sekarang</value>
+    <value>Jalankan Sekarang</value>
   </data>
   <data name="last hour" xml:space="preserve">
     <value>jam terakhir</value>

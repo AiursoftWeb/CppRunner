@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>Završeno u</value>
   </data>
   <data name="Error message" xml:space="preserve">
-    <value>Poruka o grešci</value>
+    <value>Poruka o pogrešci</value>
   </data>
   <data name="Job ID" xml:space="preserve">
     <value>ID posla</value>
@@ -31,16 +30,16 @@
     <value>Naziv posla</value>
   </data>
   <data name="Queue Name" xml:space="preserve">
-    <value>Naziv reda</value>
+    <value>Naziv reda čekanja</value>
   </data>
   <data name="Queued at" xml:space="preserve">
-    <value>Redovano u</value>
+    <value>Stavljeno u red u</value>
   </data>
   <data name="Service type" xml:space="preserve">
     <value>Vrsta usluge</value>
   </data>
   <data name="Started at" xml:space="preserve">
-    <value>Započeto u</value>
+    <value>Pokrenuto u</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>

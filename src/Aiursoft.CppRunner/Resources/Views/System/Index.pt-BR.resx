@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -27,7 +26,7 @@
   <data name=".NET Version" xml:space="preserve">
     <value>Versão do .NET</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
     <value>Uma visão geral do ambiente de servidor, processo e contexto de solicitação atual da aplicação.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
@@ -40,7 +39,7 @@
     <value>Arquitetura da CPU</value>
   </data>
   <data name="CPU Cores" xml:space="preserve">
-    <value>Núcleos da CPU</value>
+    <value>Núcleos de CPU</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -70,10 +69,10 @@
     <value>Ambiente</value>
   </data>
   <data name="GC Memory" xml:space="preserve">
-    <value>Memória GC</value>
+    <value>Memória do GC</value>
   </data>
   <data name="GC Mode" xml:space="preserve">
-    <value>Modo de GC</value>
+    <value>Modo GC</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
     <value>Contagem de Handles</value>
@@ -169,7 +168,7 @@
     <value>Isso encerrará o aplicativo de forma adequada. Espera-se que um gerenciador de processos o reinicie.</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
-    <value>Número de Threads</value>
+    <value>Contagem de Threads</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>Tempo de atividade</value>

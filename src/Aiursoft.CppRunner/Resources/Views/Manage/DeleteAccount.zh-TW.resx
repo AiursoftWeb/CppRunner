@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,16 +27,16 @@
     <value>危險區域</value>
   </data>
   <data name="Delete Account" xml:space="preserve">
-    <value>刪除帳號</value>
+    <value>刪除帳戶</value>
   </data>
   <data name="Delete Account Data" xml:space="preserve">
-    <value>刪除帳戶資料</value>
+    <value>刪除帳號資料</value>
   </data>
   <data name="This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone." xml:space="preserve">
-    <value>此操作將永久從我們的伺服器中刪除您的所有資料，包括您的個人資料、留言、按讚及收藏項目。此操作無法復原。</value>
+    <value>此操作將永久刪除我們伺服器上您的所有資料，包括您的個人資料、留言、讚和收藏。此操作無法復原。</value>
   </data>
   <data name="Yes, delete my account" xml:space="preserve">
-    <value>是的，刪除我的帳號</value>
+    <value>是的，刪除我的帳戶</value>
   </data>
 
 </root>

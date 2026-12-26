@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,16 +21,16 @@
     <value>Επιτρεπόμενες επεκτάσεις</value>
   </data>
   <data name="Choice options" xml:space="preserve">
-    <value>Επιλογές επιλογής</value>
+    <value>Διαθέσιμες επιλογές</value>
   </data>
   <data name="Default value" xml:space="preserve">
-    <value>Τιμή προεπιλογής</value>
+    <value>Προεπιλεγμένη τιμή</value>
   </data>
   <data name="Description" xml:space="preserve">
     <value>Περιγραφή</value>
   </data>
   <data name="Is Configured" xml:space="preserve">
-    <value>Έχει ρυθμιστεί</value>
+    <value>Είναι Ρυθμισμένο</value>
   </data>
   <data name="Is overridden by config" xml:space="preserve">
     <value>Αντικαθίσταται από τη ρύθμιση</value>
@@ -40,7 +39,7 @@
     <value>Κλειδί</value>
   </data>
   <data name="Max Size (MB)" xml:space="preserve">
-    <value>Μέγιστο μέγεθος (MB)</value>
+    <value>Μέγιστο Μέγεθος (MB)</value>
   </data>
   <data name="Max size in MB" xml:space="preserve">
     <value>Μέγιστο μέγεθος σε MB</value>
@@ -52,7 +51,7 @@
     <value>Υποφάκελος</value>
   </data>
   <data name="The {0} is required." xml:space="preserve">
-    <value>Το πεδίο {0} είναι υποχρεωτικό.</value>
+    <value>Το {0} είναι υποχρεωτικό.</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>Τύπος</value>

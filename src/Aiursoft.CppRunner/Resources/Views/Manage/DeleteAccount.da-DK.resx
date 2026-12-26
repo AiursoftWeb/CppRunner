@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -34,7 +33,7 @@
     <value>Slet kontodata</value>
   </data>
   <data name="This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone." xml:space="preserve">
-    <value>Denne handling sletter permanent alle dine data fra vores servere. Dette omfatter din profil, kommentarer, likes og favoritter. Denne handling kan ikke fortrydes.</value>
+    <value>Denne handling vil permanent slette alle dine data fra vores servere. Dette omfatter din profil, kommentarer, likes og favoritter. Denne handling kan ikke fortrydes.</value>
   </data>
   <data name="Yes, delete my account" xml:space="preserve">
     <value>Ja, slet min konto</value>

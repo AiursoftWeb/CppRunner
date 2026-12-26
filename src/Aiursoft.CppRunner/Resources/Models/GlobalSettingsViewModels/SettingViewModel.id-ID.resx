@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,7 +30,7 @@
     <value>Deskripsi</value>
   </data>
   <data name="Is Configured" xml:space="preserve">
-    <value>Sudah dikonfigurasi</value>
+    <value>Sudah Dikonfigurasi</value>
   </data>
   <data name="Is overridden by config" xml:space="preserve">
     <value>Ditimpa oleh konfigurasi</value>
@@ -40,7 +39,7 @@
     <value>Kunci</value>
   </data>
   <data name="Max Size (MB)" xml:space="preserve">
-    <value>Ukuran Maks. (MB)</value>
+    <value>Ukuran Maksimum (MB)</value>
   </data>
   <data name="Max size in MB" xml:space="preserve">
     <value>Ukuran maksimum dalam MB</value>
@@ -55,7 +54,7 @@
     <value>{0} wajib diisi.</value>
   </data>
   <data name="Type" xml:space="preserve">
-    <value>Jenis</value>
+    <value>Tipe</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Nilai</value>

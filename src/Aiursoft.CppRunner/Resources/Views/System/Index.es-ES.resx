@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -27,17 +26,17 @@
   <data name=".NET Version" xml:space="preserve">
     <value>Versión de .NET</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
     <value>Una visión general del entorno del servidor de la aplicación, el proceso y el contexto de la solicitud actual.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
-    <value>Aplicadas / Definidas</value>
+    <value>Aplicados / Definidos</value>
   </data>
   <data name="Are you sure you want to restart the application? This action is irreversible and will terminate all active connections." xml:space="preserve">
     <value>¿Estás seguro de que deseas reiniciar la aplicación? Esta acción es irreversible y terminará todas las conexiones activas.</value>
   </data>
   <data name="CPU Architecture" xml:space="preserve">
-    <value>Arquitectura de CPU</value>
+    <value>Arquitectura de la CPU</value>
   </data>
   <data name="CPU Cores" xml:space="preserve">
     <value>Núcleos de CPU</value>
@@ -55,7 +54,7 @@
     <value>Zona de Peligro</value>
   </data>
   <data name="Database Migrations" xml:space="preserve">
-    <value>Migraciones de base de datos</value>
+    <value>Migraciones de la base de datos</value>
   </data>
   <data name="Database Table Counts" xml:space="preserve">
     <value>Conteo de tablas de la base de datos</value>
@@ -76,7 +75,7 @@
     <value>Modo GC</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
-    <value>Número de controladores</value>
+    <value>Nº de identificadores</value>
   </data>
   <data name="Header" xml:space="preserve">
     <value>Encabezado</value>
@@ -121,7 +120,7 @@
     <value>Recargando página...</value>
   </data>
   <data name="Remote IP" xml:space="preserve">
-    <value>IP remoto</value>
+    <value>IP remota</value>
   </data>
   <data name="Remote Port" xml:space="preserve">
     <value>Puerto remoto</value>
@@ -169,7 +168,7 @@
     <value>Esto apagará la aplicación de forma controlada. Se espera que un gestor de procesos la reinicie.</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
-    <value>Recuento de hilos</value>
+    <value>Contador de hilos</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>Tiempo de actividad</value>

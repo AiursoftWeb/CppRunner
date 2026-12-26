@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>Mot de passe</value>
   </data>
   <data name="The {0} is not a valid email address." xml:space="preserve">
-    <value>Le {0} n&apos;est pas une adresse e-mail valide.</value>
+    <value>Le {0} n'est pas une adresse e-mail valide.</value>
   </data>
   <data name="The {0} is required." xml:space="preserve">
     <value>Le {0} est requis.</value>
@@ -40,10 +39,10 @@
     <value>Le {0} doit contenir au moins {2} et au maximum {1} caractères.</value>
   </data>
   <data name="The {0} must be at max {1} characters long." xml:space="preserve">
-    <value>{0} doit comporter au maximum {1} caractère(s).</value>
+    <value>Le {0} doit comporter au maximum {1} caractère(s).</value>
   </data>
   <data name="User name" xml:space="preserve">
-    <value>Nom d&apos;utilisateur</value>
+    <value>Nom d'utilisateur</value>
   </data>
 
 </root>

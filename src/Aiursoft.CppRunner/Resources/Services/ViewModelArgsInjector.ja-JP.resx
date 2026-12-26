@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value>バックグラウンドジョブ</value>
   </data>
   <data name="Bad Request" xml:space="preserve">
-    <value>Bad Request</value>
+    <value>不正なリクエスト</value>
   </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>アバターを変更</value>
@@ -70,7 +69,7 @@
     <value>ダッシュボード</value>
   </data>
   <data name="Delete Account" xml:space="preserve">
-    <value>アカウント削除</value>
+    <value>アカウントを削除</value>
   </data>
   <data name="Delete Role" xml:space="preserve">
     <value>ロールを削除</value>
@@ -124,7 +123,7 @@
     <value>マイコード</value>
   </data>
   <data name="Not Found" xml:space="preserve">
-    <value>Not Found</value>
+    <value>見つかりません</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>権限の詳細</value>

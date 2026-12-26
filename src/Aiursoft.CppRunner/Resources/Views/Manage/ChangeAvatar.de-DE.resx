@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,19 +30,19 @@
     <value>Ändere deinen Avatar</value>
   </data>
   <data name="Current Avatar" xml:space="preserve">
-    <value>Aktuelles Avatar</value>
+    <value>Aktueller Avatar</value>
   </data>
   <data name="For best results, use a square image in .jpg or .png format." xml:space="preserve">
     <value>Für optimale Ergebnisse verwenden Sie ein quadratisches Bild im .jpg- oder .png-Format.</value>
   </data>
   <data name="For best results, use a square image in .jpg, .jpeg, or .png format." xml:space="preserve">
-    <value>Verwenden Sie für beste Ergebnisse ein quadratisches Bild im .jpg-, .jpeg- oder .png-Format.</value>
+    <value>Für optimale Ergebnisse verwenden Sie ein quadratisches Bild im Format .jpg, .jpeg oder .png.</value>
   </data>
   <data name="New avatar file" xml:space="preserve">
     <value>Neue Avatar-Datei</value>
   </data>
   <data name="Save New Avatar" xml:space="preserve">
-    <value>Neues Avatar speichern</value>
+    <value>Neuen Avatar speichern</value>
   </data>
   <data name="Save the avatar" xml:space="preserve">
     <value>Avatar speichern</value>

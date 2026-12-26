@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -27,11 +26,11 @@
   <data name=".NET Version" xml:space="preserve">
     <value>.NET Sürümü</value>
   </data>
-  <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
+  <data name="An overview of the application's server environment, process, and current request context." xml:space="preserve">
     <value>Uygulamanın sunucu ortamı, süreci ve mevcut istek bağlamına genel bir bakış.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
-    <value>Uygulanan / Tanımlı</value>
+    <value>Uygulanan / Tanımlanan</value>
   </data>
   <data name="Are you sure you want to restart the application? This action is irreversible and will terminate all active connections." xml:space="preserve">
     <value>Uygulamayı yeniden başlatmak istediğinizden emin misiniz? Bu işlem geri alınamaz ve tüm aktif bağlantıları sonlandıracaktır.</value>
@@ -55,7 +54,7 @@
     <value>Tehlike Bölgesi</value>
   </data>
   <data name="Database Migrations" xml:space="preserve">
-    <value>Veritabanı Göçleri</value>
+    <value>Veritabanı Migration'ları</value>
   </data>
   <data name="Database Table Counts" xml:space="preserve">
     <value>Veritabanı Tablo Sayıları</value>
@@ -67,7 +66,7 @@
     <value>Docker Konteyneri</value>
   </data>
   <data name="Environment" xml:space="preserve">
-    <value>Çevre</value>
+    <value>Ortam</value>
   </data>
   <data name="GC Memory" xml:space="preserve">
     <value>GC Belleği</value>
@@ -76,7 +75,7 @@
     <value>GC Modu</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
-    <value>Sapma Sayısı</value>
+    <value>Tanıtıcı (Handle) Sayısı</value>
   </data>
   <data name="Header" xml:space="preserve">
     <value>Başlık</value>
@@ -100,7 +99,7 @@
     <value>Metod</value>
   </data>
   <data name="Migration" xml:space="preserve">
-    <value>Göç</value>
+    <value>Migration</value>
   </data>
   <data name="Path" xml:space="preserve">
     <value>Yol</value>
@@ -142,7 +141,7 @@
     <value>Yeniden başlatılıyor...</value>
   </data>
   <data name="Rows" xml:space="preserve">
-    <value>Satır</value>
+    <value>Satır Sayısı</value>
   </data>
   <data name="Scheme" xml:space="preserve">
     <value>Şema</value>
